@@ -81,3 +81,18 @@ jobs:
           if($LASTEXITCODE -eq 0) { Write-Host "Release already exists"; exit 0 }
           gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "AEON suite ${{ github.run_number }}" --notes "Compiled Windows runtime packages and SHA-256 catalog. See SECURITY.md for the old Hub detection and current limitations."
           if($LASTEXITCODE -ne 0){throw 'Release upload failed'}
+
+      - name: Publish approved Hub test candidate only
+        if: github.ref == 'refs/heads/security-validation' && github.event.head_commit.message == 'Publish approved Hub 0.2.0 test candidate'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag="aeon-test-${{ github.sha }}"
+          $hub=Join-Path $PWD 'dist/AEON-Hub-v0.2.0.zip'
+          if(!(Test-Path -LiteralPath $hub)){throw 'Hub test package missing'}
+          $sum=(Get-FileHash -LiteralPath $hub -Algorithm SHA256).Hash
+          $hashFile="$hub.sha256.txt"
+          "$sum  AEON-Hub-v0.2.0.zip" | Set-Content -LiteralPath $hashFile -Encoding ascii
+          gh release create $tag $hub $hashFile --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --latest=false --title "AEON Hub 0.2.0 — security test candidate" --notes "User-approved test only. Windows functional and package tests required. Defender scan on hosted runner only if active; no independent antivirus certification. Keep all Windows protections enabled. Do not run if blocked. Stable catalog and automatic updates are not activated for this candidate. See SECURITY.md."
+          if($LASTEXITCODE -ne 0){throw 'Candidate upload failed'}
