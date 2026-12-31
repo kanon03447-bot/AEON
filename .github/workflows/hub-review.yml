@@ -27,3 +27,13 @@ jobs:
           if($p.ExitCode -ne 0){throw 'Failed deterministic self-test'}
           Write-Output 'PASS: schema, module allowlist, versions, SHA-256 and local markers'
           Get-FileHash .\hub-review\AEONHub.exe -Algorithm SHA256
+
+      - name: Package review candidate only
+        uses: actions/upload-artifact@v4
+        with:
+          name: AEON-Hub-review-0.2.0
+          path: |
+            hub-review/AEONHub.exe
+            hub-review/README.md
+          if-no-files-found: error
+          retention-days: 7
