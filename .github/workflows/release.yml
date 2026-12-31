@@ -1,0 +1,59 @@
+name: AEON release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AEON-*/**'
+      - 'catalog.json'
+      - 'tools/package.py'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aeon-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify catalog
+        run: python tools/package.py --verify
+      - name: Compile and test Windows modules
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          foreach($id in 'Tracker','Launcher','Library','Vault'){
+            Push-Location "AEON-$id"
+            try {
+              # Use stdin for legacy pause instructions so a failed build does not hang CI.
+              cmd.exe /d /c 'echo. | Compilar.cmd'
+              if($LASTEXITCODE -ne 0){throw "Tests failed: $id"}
+            } finally {Pop-Location}
+          }
+          Push-Location AEON-Audio
+          try {
+            $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+            & $csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:assets\audio.ico /out:AEONAudio-setup.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll src\Audio.cs src\Install.cs
+            if($LASTEXITCODE -ne 0){throw 'Audio build failed'}
+            $p=Start-Process .\AEONAudio-setup.exe -Wait -PassThru -ArgumentList '--self-test'
+            if($p.ExitCode -ne 0){throw 'Audio tests failed'}
+          } finally {Pop-Location}
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File AEON-Hub\Hub.ps1 -SelfTest
+          if($LASTEXITCODE -ne 0){throw 'Hub tests failed'}
+      - name: Build packages
+        shell: pwsh
+        run: python tools/package.py --release "aeon-${{ github.sha }}"
+      - name: Publish versioned release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag="aeon-${{ github.sha }}"
+          $files=@(Get-ChildItem dist -File | ForEach-Object FullName)
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if($LASTEXITCODE -eq 0) { Write-Host "Release already exists"; exit 0 }
+          gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "AEON suite ${{ github.run_number }}" --notes "Independent Windows packages and SHA-256 catalog."
+          if($LASTEXITCODE -ne 0){throw 'Release upload failed'}
