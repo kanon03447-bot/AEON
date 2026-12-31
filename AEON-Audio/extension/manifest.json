@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "AEON Audio • GX Bridge",
+  "version": "0.5.0",
+  "description": "Abre e fecha apenas a aba de áudio do AEON conforme o foco do jogo.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqu+lGXI+vbAj6iupAudtLyXiVGyp7BOm6ToUIqsSxfB16pgzXAVacblYEsvcuQwnlfKTlLRKz6tE+vtUfCdCtwNAW5mOCJHC4NO2XPdh2VKp/KIB1s+JPqqD6JhD9dHQZEHKM70ribN0U3ONgjhg7tmxvqLFCv6r2oeA3tEmb+xYZtYnf9OM29ctUdMdLYN3QgVdDjo6o+6nd6aOONlcgaak7hRkWB8IyJhFB17Z6eOSyPCsNH4DMaJKo/iMpG1D+1npQ12NxLD3yOGnkGbKnAX1C2UyA33Gz2ktP4/wMztwHChEQ2M8ZaJC5E7ItTabszQ/Pp9SDZgjKLg+fGjrBwIDAQAB",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:48271/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AEON Audio"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

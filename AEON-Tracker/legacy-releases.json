@@ -1,0 +1,566 @@
+[
+  {
+    "Version": "0.1.0",
+    "Files": [
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "585F98BB76966F946CCF497C757BFABBE73A78F3599C284C88C0DCE78C02B7FD"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "41B6A133F3017474439D043414C2A7D74C592621A32A97A53F3B1F46B325BD94"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "7340F83FAC5BD4DE5FFF3C916748BF7E2FBBABACDE38E1ADD090A8F93CB10532"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "8F30B177F5E08330135F976782974CC4BA405CD075BD56239099D356686750D3"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "01878A00D303A4DF94E67AB18B7315B56163E666F29C3BA3BD712398C47479E7"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "B942F6A619055B5D1FBCE699EDE2440CB4BB3B8932FBED7706A015611A11AA9E"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "A3253CD0CA694B6BCEC65780FBB491C54150857FE827B9A9BECA7AEDD3F5C901"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "262C8A351B137CED00873950F1A71C9C001303CC00BE61C1AB284DD5EF036AE6"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      }
+    ]
+  },
+  {
+    "Version": "0.1.1",
+    "Files": [
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "585F98BB76966F946CCF497C757BFABBE73A78F3599C284C88C0DCE78C02B7FD"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "41B6A133F3017474439D043414C2A7D74C592621A32A97A53F3B1F46B325BD94"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "7340F83FAC5BD4DE5FFF3C916748BF7E2FBBABACDE38E1ADD090A8F93CB10532"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "2D52B15635B81A5B4A9345930F953D80A70AD30EA1C3C7A38B07FCE624A38836"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "01878A00D303A4DF94E67AB18B7315B56163E666F29C3BA3BD712398C47479E7"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "B942F6A619055B5D1FBCE699EDE2440CB4BB3B8932FBED7706A015611A11AA9E"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "A3253CD0CA694B6BCEC65780FBB491C54150857FE827B9A9BECA7AEDD3F5C901"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "A3AEBDC89B5650D230B1104D50AA633A0E7BB7D15FCB50CF856A6041D550F80F"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      }
+    ]
+  },
+  {
+    "Version": "0.2.0",
+    "Files": [
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "FB79ABF25D8A443913D1ACC391960B25435D3FC0635D28E577428CA01375F356"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "41B6A133F3017474439D043414C2A7D74C592621A32A97A53F3B1F46B325BD94"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "7340F83FAC5BD4DE5FFF3C916748BF7E2FBBABACDE38E1ADD090A8F93CB10532"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "F8F772830662D7407167EDA37763E81C30C476DD05970AB697BF784B1B4066CB"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "01878A00D303A4DF94E67AB18B7315B56163E666F29C3BA3BD712398C47479E7"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "src\\Dashboard.cs",
+        "Sha256": "D5F7B42A255454050E0FD8192670ADE7D50317AA73AE6F684BDE128A3A428904"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "AED6062A7D479244B99B9031ACF9AB019A20F00795C5040E9CB2421B0E39E9A0"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "51244C80A65D5BEE7F1D3A5EFCF36DCA72A5A63A9AB75A767C5CAF94A42D097D"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "3E9CCCE3D6646A2FDA28928D4DDB9C1CACBB3C9E37661A7DCFDC23CF11B5580B"
+      },
+      {
+        "Path": "Painel.cmd",
+        "Sha256": "7785386F0715A12C2234001A33E28E533CF0DDD942A469A0E10DD7535AE94EAE"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      }
+    ]
+  },
+  {
+    "Version": "0.3.0",
+    "Files": [
+      {
+        "Path": "legacy-releases.json",
+        "Sha256": "8EC322261F0DD923C4F5B199ECA21B894A30351E99682D86A53CAF1CF6214B4D"
+      },
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "FB79ABF25D8A443913D1ACC391960B25435D3FC0635D28E577428CA01375F356"
+      },
+      {
+        "Path": "Version.txt",
+        "Sha256": "D915CC95D6CA8F47AE297713ED46D4E5C5D99DDD29FC3C61E263BDF305F2B5B0"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "41B6A133F3017474439D043414C2A7D74C592621A32A97A53F3B1F46B325BD94"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "7340F83FAC5BD4DE5FFF3C916748BF7E2FBBABACDE38E1ADD090A8F93CB10532"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "DDFAFB76F6497B572AC599A8EEB34324BB49E0C76C4AD7F4485D4A364E08A215"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "01878A00D303A4DF94E67AB18B7315B56163E666F29C3BA3BD712398C47479E7"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "src\\Dashboard.cs",
+        "Sha256": "D5F7B42A255454050E0FD8192670ADE7D50317AA73AE6F684BDE128A3A428904"
+      },
+      {
+        "Path": "Atualizar.ps1",
+        "Sha256": "72DB8C7FAB1805DE8AA1F801C7A21FBD799108F63F4D35649102D773154E87E2"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "51244C80A65D5BEE7F1D3A5EFCF36DCA72A5A63A9AB75A767C5CAF94A42D097D"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "E1BED8EB692394527646BADA594C3998F9BF3474E2D404734C95A2843098554B"
+      },
+      {
+        "Path": "Painel.cmd",
+        "Sha256": "BEACB70D10E242A74F8FE46A804A6B26C2A36D9DAE6B4DA7C06D9258CECCBB31"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      }
+    ]
+  },
+  {
+    "Version": "0.4.0",
+    "Files": [
+      {
+        "Path": "legacy-releases.json",
+        "Sha256": "8EC322261F0DD923C4F5B199ECA21B894A30351E99682D86A53CAF1CF6214B4D"
+      },
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "FB79ABF25D8A443913D1ACC391960B25435D3FC0635D28E577428CA01375F356"
+      },
+      {
+        "Path": "Version.txt",
+        "Sha256": "40B8EB4000A913A7791090535F291D3D369874162A89EF3C9E3D4E887A1B9E79"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "41B6A133F3017474439D043414C2A7D74C592621A32A97A53F3B1F46B325BD94"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "7340F83FAC5BD4DE5FFF3C916748BF7E2FBBABACDE38E1ADD090A8F93CB10532"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "6357656555B7F326F6048F144E651A40794A91ED68EAA66AD9D66C023FEA0F51"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "01878A00D303A4DF94E67AB18B7315B56163E666F29C3BA3BD712398C47479E7"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "src\\Appearance.cs",
+        "Sha256": "8CFFDA37A05D6C632D4767A3DB743401E13F8CBF4D33527BCD4A93409C15AB7F"
+      },
+      {
+        "Path": "src\\Dashboard.cs",
+        "Sha256": "D55603D00872B4F5D0DA878200FBEB64F06F37C6E8D67B9844AC3D17382E33CA"
+      },
+      {
+        "Path": "Atualizar.ps1",
+        "Sha256": "30A1E35166C349C25B5D6FFB99DB35ED8DE2718060CD4B9247EFAC4A76C9FA51"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559"
+      },
+      {
+        "Path": "assets\\monitor.ico",
+        "Sha256": "18C939DDDBC57A3475D992FAF74951E9395274EBE07C1F71DDD97247982AF703"
+      },
+      {
+        "Path": "assets\\tracker.ico",
+        "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "0EE4FD87FC348510EEFBA5EAF66D26F57899F46060C333CBD35FCE99A7D0C687"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "AF0CC2C3A28E44F5A7A9FB7810C8960C1EB92381FAB233D41E5E2258ABC8FE66"
+      },
+      {
+        "Path": "Painel.cmd",
+        "Sha256": "BEACB70D10E242A74F8FE46A804A6B26C2A36D9DAE6B4DA7C06D9258CECCBB31"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      }
+    ]
+  },
+  {
+    "Version": "0.5.0",
+    "Files": [
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "FB79ABF25D8A443913D1ACC391960B25435D3FC0635D28E577428CA01375F356"
+      },
+      {
+        "Path": "Version.txt",
+        "Sha256": "A0AD50640139A524F86591157145BF1D4674EA9C065BFEA21558F0F7B04430C8"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "35C7B12C4788222FA441186A8B7E856F48A9C87C7E99EE26134C11599714772C"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "C8C8C5575641C8766F1147182E91F44FFCF8F6565189D747B18725DB8A35E670"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "5B18B7539B81FD62E6B0F9A585ED97B974A0E7ED309269B05E90EA6B196A314D"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "0E8C3E0C8C4B25625658FBB5E6CB0DF7EF739D197314A630566142A56887479A"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "src\\ApplicationLedger.cs",
+        "Sha256": "A6F27630CEAD5AC9E0CC56DC8AF9801A8F6DDBC34F0291E1510D7C3A12017CB4"
+      },
+      {
+        "Path": "src\\Appearance.cs",
+        "Sha256": "8D6F24FC2C1C2E64251C87E8AA7DA1BD7608F6E52966194FD77DA1DDD3F08CE1"
+      },
+      {
+        "Path": "src\\Dashboard.cs",
+        "Sha256": "8D0E503E282581C0477DC238A72416AF97E53B859F1A7C2D881AEE6FEE6BD514"
+      },
+      {
+        "Path": "Atualizar.ps1",
+        "Sha256": "85AC9582706865C326EF62AEB15C83F236740D9AB80A45CB61909D0842B90A15"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559"
+      },
+      {
+        "Path": "assets\\monitor.ico",
+        "Sha256": "18C939DDDBC57A3475D992FAF74951E9395274EBE07C1F71DDD97247982AF703"
+      },
+      {
+        "Path": "assets\\tracker.ico",
+        "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "83ABAC8A17F159F67275FA4AB567F678A4A6D8BF3F8E7AE46F889E8954D4DBEC"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "0F149AF9CE6E36BCD88188FC0441784D644E2E6AE4487B4C14FCFCEE1550AAD1"
+      },
+      {
+        "Path": "Painel.cmd",
+        "Sha256": "BEACB70D10E242A74F8FE46A804A6B26C2A36D9DAE6B4DA7C06D9258CECCBB31"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      }
+    ]
+  },
+  {
+    "Version": "0.6.0",
+    "Files": [
+      {
+        "Path": "Atualizar.ps1",
+        "Sha256": "3C37E621D89800DEDEF69D2656D06AD4ACEA8BC31F0987C3309D9DD93CDE3BD1"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "0A077D14DA346AD95C66BF7706B873F9ECA0A41DDB5B0EF3FF62D6F75DBEE84F"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "3B2A23C03FACA6C9CAC7659E22F07F2C42CA6A519DDC0807CB98A79C9A0A11D3"
+      },
+      {
+        "Path": "Painel.cmd",
+        "Sha256": "BEACB70D10E242A74F8FE46A804A6B26C2A36D9DAE6B4DA7C06D9258CECCBB31"
+      },
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "FB79ABF25D8A443913D1ACC391960B25435D3FC0635D28E577428CA01375F356"
+      },
+      {
+        "Path": "Version.txt",
+        "Sha256": "97A5D6E540A6120D09C39DDB667E0E8E2BAC7FCC2FFEF813B82E08FD60365BCE"
+      },
+      {
+        "Path": "assets\\monitor.ico",
+        "Sha256": "18C939DDDBC57A3475D992FAF74951E9395274EBE07C1F71DDD97247982AF703"
+      },
+      {
+        "Path": "assets\\tracker.ico",
+        "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "03A52E185215375EEB31ACCB3B1CC176C70773D883ACE90F0D1195FC8F0906D2"
+      },
+      {
+        "Path": "src\\Appearance.cs",
+        "Sha256": "8D6F24FC2C1C2E64251C87E8AA7DA1BD7608F6E52966194FD77DA1DDD3F08CE1"
+      },
+      {
+        "Path": "src\\ApplicationLedger.cs",
+        "Sha256": "A6F27630CEAD5AC9E0CC56DC8AF9801A8F6DDBC34F0291E1510D7C3A12017CB4"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "C8C8C5575641C8766F1147182E91F44FFCF8F6565189D747B18725DB8A35E670"
+      },
+      {
+        "Path": "src\\Dashboard.cs",
+        "Sha256": "8D0E503E282581C0477DC238A72416AF97E53B859F1A7C2D881AEE6FEE6BD514"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "src\\Modules.cs",
+        "Sha256": "254C6D47E186BB0469722783CEF443B57CBB77C448EA2B7E6E9B7DE397F49229"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "7821A32A684AC233EE72832DAFA895F0FEA035046B3D90878DA919866BD6FF34"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "0E8C3E0C8C4B25625658FBB5E6CB0DF7EF739D197314A630566142A56887479A"
+      }
+    ]
+  },
+  {
+    "Version": "0.7.0",
+    "Files": [
+      {
+        "Path": "Abrir.cmd",
+        "Sha256": "1C9513B5ED90BD47AA847F6B7C91060B295D65293A0B2E9975330B3F69AFD2DA"
+      },
+      {
+        "Path": "Atualizar.ps1",
+        "Sha256": "6001C5D997C7498B7D4D3A92CC800B9B48B0785DED40719EAFD90BB7A42E7225"
+      },
+      {
+        "Path": "Compilar.cmd",
+        "Sha256": "91562A511CF7357A59810EE797116B16A490A5AF0E4E5ABC2ECC71303CDA1ADC"
+      },
+      {
+        "Path": "Diagnostico.cmd",
+        "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67"
+      },
+      {
+        "Path": "Iniciar.cmd",
+        "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559"
+      },
+      {
+        "Path": "LEIA-ME.md",
+        "Sha256": "10C6DF88A174F7675CB957497770641B337F267959D2042AEC6F104F24D7D185"
+      },
+      {
+        "Path": "Painel.cmd",
+        "Sha256": "BEACB70D10E242A74F8FE46A804A6B26C2A36D9DAE6B4DA7C06D9258CECCBB31"
+      },
+      {
+        "Path": "Testar.cmd",
+        "Sha256": "FD8CF03561847A3AA193D604D6473A882328F1FF8555E831D4AEF06870311CC7"
+      },
+      {
+        "Path": "Version.txt",
+        "Sha256": "967D9AFB101346667166F2E76E81910BC190488D7D41D50CA0072E9D92F00E32"
+      },
+      {
+        "Path": "assets\\eclipse.png",
+        "Sha256": "BB724D7491671E059EEC59C68FFCC60C664DC3F4BE247C1AB6AACC13EFDC5A14"
+      },
+      {
+        "Path": "assets\\monitor.ico",
+        "Sha256": "18C939DDDBC57A3475D992FAF74951E9395274EBE07C1F71DDD97247982AF703"
+      },
+      {
+        "Path": "assets\\prints.png",
+        "Sha256": "C98C621D383B2FFBCC096ED2F64224F4F43F05475E638E5FFCA6A2B14F3A5948"
+      },
+      {
+        "Path": "assets\\tracker.ico",
+        "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5"
+      },
+      {
+        "Path": "src\\App.cs",
+        "Sha256": "F62DE62A84211E161A85BA86BEAC46889F6F7CCD045F8268E18E74FEE5161FDE"
+      },
+      {
+        "Path": "src\\Appearance.cs",
+        "Sha256": "8D6F24FC2C1C2E64251C87E8AA7DA1BD7608F6E52966194FD77DA1DDD3F08CE1"
+      },
+      {
+        "Path": "src\\ApplicationLedger.cs",
+        "Sha256": "A6F27630CEAD5AC9E0CC56DC8AF9801A8F6DDBC34F0291E1510D7C3A12017CB4"
+      },
+      {
+        "Path": "src\\Art.cs",
+        "Sha256": "E0F046847376283B4516FC51825B1233A6E6EEA19543C40432389B92210E53AD"
+      },
+      {
+        "Path": "src\\ConsoleHost.cs",
+        "Sha256": "5375BF64B4C1173EC82CBC3DA0F3FD190BDF6F84EC77B7B8E3400D270584D2AD"
+      },
+      {
+        "Path": "src\\Core.cs",
+        "Sha256": "C8C8C5575641C8766F1147182E91F44FFCF8F6565189D747B18725DB8A35E670"
+      },
+      {
+        "Path": "src\\Dashboard.cs",
+        "Sha256": "8D0E503E282581C0477DC238A72416AF97E53B859F1A7C2D881AEE6FEE6BD514"
+      },
+      {
+        "Path": "src\\Deck.cs",
+        "Sha256": "A13B272638FD28590C840380050375EC90B512E7325048635C277724A4C9DB4F"
+      },
+      {
+        "Path": "src\\DeckTests.cs",
+        "Sha256": "8C30CA9B44F9CE1A4C4DC5989BDA70A6324F9246FF1E949878A45742A2F8ABC2"
+      },
+      {
+        "Path": "src\\Launcher.cs",
+        "Sha256": "594CA361CC8271FED75CEEEE3169073074801B7547892B2D78BB32CD47ED9027"
+      },
+      {
+        "Path": "src\\Ledger.cs",
+        "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D"
+      },
+      {
+        "Path": "src\\Modules.cs",
+        "Sha256": "254C6D47E186BB0469722783CEF443B57CBB77C448EA2B7E6E9B7DE397F49229"
+      },
+      {
+        "Path": "src\\Return.cs",
+        "Sha256": "B88389BB721C21AFA5E40F22145200E2568FB938E7B3478C2B49127BFFB3AC74"
+      },
+      {
+        "Path": "src\\Screen.cs",
+        "Sha256": "FAF88C4A0E8FC39E58E8CE30E0B29D9E2F190B8004681050EEAD05554CB44B77"
+      },
+      {
+        "Path": "src\\SelfTest.cs",
+        "Sha256": "B9C86201CDEE76EBAACE03C71F242E4F574A568D86FACCC04052E5A0DF92FCD9"
+      },
+      {
+        "Path": "src\\Windows.cs",
+        "Sha256": "09694E89F7ECA589C5FBE0D28DFF1069A5C79131D0D965E0606E32BF2666B4F8"
+      }
+    ]
+  }
+]

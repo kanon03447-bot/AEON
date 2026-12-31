@@ -1,0 +1,6 @@
+dist/
+**/*.exe
+**/*-test.txt
+**/aeon-install.json
+**/aeon-audio-install.txt
+.checks/

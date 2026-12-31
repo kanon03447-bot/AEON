@@ -1,0 +1,566 @@
+{
+  "Schema": 1,
+  "Modules": [
+    {
+      "Id": "Tracker",
+      "Version": "0.8.6",
+      "Files": [
+        {
+          "Path": "Atualizar.ps1",
+          "Sha256": "90EAE2897D6C921F609F9FF0AEEE73D36CF5EB5168F759BEA8216C27A61139AB",
+          "Bytes": 15680
+        },
+        {
+          "Path": "Compilar.cmd",
+          "Sha256": "A59C426E2513CF0C87EEC520358DD5203165793CB838AD095D7D8C650D1BB3F0",
+          "Bytes": 1983
+        },
+        {
+          "Path": "Diagnostico.cmd",
+          "Sha256": "3B7FC5C35B3A705EFE1F75EF405A25D9BA180DE009B5CC9C6B328296F9371D67",
+          "Bytes": 747
+        },
+        {
+          "Path": "Iniciar.cmd",
+          "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559",
+          "Bytes": 210
+        },
+        {
+          "Path": "LEIA-ME.md",
+          "Sha256": "027916E2CFA6394A66C7EA1AB15615D63F8C0022D039AE6271844A535F6B3CCB",
+          "Bytes": 22276
+        },
+        {
+          "Path": "Painel.cmd",
+          "Sha256": "BEACB70D10E242A74F8FE46A804A6B26C2A36D9DAE6B4DA7C06D9258CECCBB31",
+          "Bytes": 189
+        },
+        {
+          "Path": "Testar.cmd",
+          "Sha256": "FB79ABF25D8A443913D1ACC391960B25435D3FC0635D28E577428CA01375F356",
+          "Bytes": 528
+        },
+        {
+          "Path": "Version.txt",
+          "Sha256": "C074D5425FE451C07DBF79321A1710141D34C6E74780231B899EC1D620D04A19",
+          "Bytes": 6
+        },
+        {
+          "Path": "assets/monitor.ico",
+          "Sha256": "18C939DDDBC57A3475D992FAF74951E9395274EBE07C1F71DDD97247982AF703",
+          "Bytes": 369214
+        },
+        {
+          "Path": "assets/tracker.ico",
+          "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5",
+          "Bytes": 369214
+        },
+        {
+          "Path": "legacy-releases.json",
+          "Sha256": "5CAFBAF942EE3C63B6E4F4A240BCF9F861B0284EC16F79264C2C16B1753DD4F5",
+          "Bytes": 18217
+        },
+        {
+          "Path": "src/App.cs",
+          "Sha256": "47706D3415442BD59B0F88D4FF1EDBD8D89938D7C2397E17990A0B9F560E631D",
+          "Bytes": 24723
+        },
+        {
+          "Path": "src/Appearance.cs",
+          "Sha256": "8D6F24FC2C1C2E64251C87E8AA7DA1BD7608F6E52966194FD77DA1DDD3F08CE1",
+          "Bytes": 5213
+        },
+        {
+          "Path": "src/ApplicationLedger.cs",
+          "Sha256": "A6F27630CEAD5AC9E0CC56DC8AF9801A8F6DDBC34F0291E1510D7C3A12017CB4",
+          "Bytes": 2221
+        },
+        {
+          "Path": "src/Catalog.cs",
+          "Sha256": "1AA94152085C717A95EE49AB4D4AB40605EC547F760B3FCCE698A3DC81EEDD02",
+          "Bytes": 3221
+        },
+        {
+          "Path": "src/ConsoleHost.cs",
+          "Sha256": "867E689E24A5DAE914C319C89DD2B720B8AE5157978885B020C95D4B2956FCD3",
+          "Bytes": 33458
+        },
+        {
+          "Path": "src/Core.cs",
+          "Sha256": "D0C2D257EAC8F883D741B6501E3B774A0C28AC90763393451D3484CDEE28A6D4",
+          "Bytes": 12685
+        },
+        {
+          "Path": "src/Dashboard.cs",
+          "Sha256": "8D0E503E282581C0477DC238A72416AF97E53B859F1A7C2D881AEE6FEE6BD514",
+          "Bytes": 23179
+        },
+        {
+          "Path": "src/Deck.cs",
+          "Sha256": "96C66AA9549428CF94A15C825CE6B7B421A8B04146B9E4D19AB34F28756CFB03",
+          "Bytes": 7774
+        },
+        {
+          "Path": "src/Ledger.cs",
+          "Sha256": "C3D3DACA25109667DCEB84E7A8D5B2AFC24BDC5C1E6B8EB9A969C28B1ECC6C9D",
+          "Bytes": 2924
+        },
+        {
+          "Path": "src/Modules.cs",
+          "Sha256": "254C6D47E186BB0469722783CEF443B57CBB77C448EA2B7E6E9B7DE397F49229",
+          "Bytes": 6836
+        },
+        {
+          "Path": "src/OverlayContract.cs",
+          "Sha256": "441DCCD827A51E32DE2CB4482FE261FCF9366DD4344AC98B94E0109FECFB023F",
+          "Bytes": 2105
+        },
+        {
+          "Path": "src/PassiveWindow.cs",
+          "Sha256": "994F225A100EE130505609FEF07880A136911AD8CCD1775C12C11F5F17FB1ED1",
+          "Bytes": 3491
+        },
+        {
+          "Path": "src/Return.cs",
+          "Sha256": "465A040D6734511506AE471FA6C3CCDF5D9A516F7DBBA5E2D1B268E1E36A5981",
+          "Bytes": 2522
+        },
+        {
+          "Path": "src/SelfTest.cs",
+          "Sha256": "414197814E4BDE8273A80D7D7BC2B729645EEA42B17F6DD1CB90CE008A3673BF",
+          "Bytes": 17326
+        },
+        {
+          "Path": "src/VaultDispatch.cs",
+          "Sha256": "FF925671C9D406691240E1F542067CD5B138470FB5CCA6E2DD0F86DF7B24EEB1",
+          "Bytes": 1894
+        },
+        {
+          "Path": "src/VaultWire.cs",
+          "Sha256": "CF58B77D60506F751D59E3288F42E602118E9FF3C8825EA6C0B0EEFAECFD2827",
+          "Bytes": 3872
+        },
+        {
+          "Path": "src/Windows.cs",
+          "Sha256": "09694E89F7ECA589C5FBE0D28DFF1069A5C79131D0D965E0606E32BF2666B4F8",
+          "Bytes": 8343
+        }
+      ]
+    },
+    {
+      "Id": "Audio",
+      "Version": "0.6.0",
+      "Files": [
+        {
+          "Path": "Atualizar.ps1",
+          "Sha256": "D60E33B6A96383CFEA92A6B7159E227199D9AE72B38DCE8C5E8EB17C50A3A7EF",
+          "Bytes": 988
+        },
+        {
+          "Path": "Iniciar.cmd",
+          "Sha256": "B0BDE911B40C4AB84C641F2D17E0C5EBEDAA07764FCC18B815F10AB6C49C9539",
+          "Bytes": 1271
+        },
+        {
+          "Path": "LEIA-ME.md",
+          "Sha256": "ECFDD218633035479EBBBD27A32B9013E5A227ED8ACCA7D168CB0DFD08A8057C",
+          "Bytes": 8924
+        },
+        {
+          "Path": "Version.txt",
+          "Sha256": "97A5D6E540A6120D09C39DDB667E0E8E2BAC7FCC2FFEF813B82E08FD60365BCE",
+          "Bytes": 6
+        },
+        {
+          "Path": "assets/audio.ico",
+          "Sha256": "953FF22A8102997F1A4274A87C4ED2601D0C52FE49BCB2894F53BF6790A8C9DF",
+          "Bytes": 369214
+        },
+        {
+          "Path": "extension/icon128.png",
+          "Sha256": "876654A3B003DE77841721B405791F71A5934E0A2B8B6AE56BE2007A46B2C16E",
+          "Bytes": 11288
+        },
+        {
+          "Path": "extension/icon16.png",
+          "Sha256": "89A30AEEF9438D0A43EDAD5E2DE6DFDC6643D4919E93C22A1CEB2A91A936C480",
+          "Bytes": 870
+        },
+        {
+          "Path": "extension/icon48.png",
+          "Sha256": "5473740C5E1508DEF3D4361C67DFFD49DBDBCA03278B404A3586FDE6F7B6DC55",
+          "Bytes": 3510
+        },
+        {
+          "Path": "extension/manifest.json",
+          "Sha256": "5C5F69A0DB2B790AE19851DA60D68BB8870601BA50D9D6EE20E484CBD9125F05",
+          "Bytes": 993
+        },
+        {
+          "Path": "extension/offscreen.html",
+          "Sha256": "1662CBEF1BCC499359729A7B41ECC378ADF7D8CA8BE33D6C24C515A08B5BF88C",
+          "Bytes": 235
+        },
+        {
+          "Path": "extension/player.html",
+          "Sha256": "151137AB7283B1499B3A18482F629C094BEF4A31A738C5BC60BFD15F9C504B62",
+          "Bytes": 526
+        },
+        {
+          "Path": "extension/player.js",
+          "Sha256": "12583384BEDD2E62AAE5B624898CDC011A4EA957FD9D6BFB44BC412735CAC3D3",
+          "Bytes": 2363
+        },
+        {
+          "Path": "extension/popup.html",
+          "Sha256": "91CBDA3741ACC4955FBD683BB3AFE813E81127F80DD2638DD1333BB757CD5D83",
+          "Bytes": 1506
+        },
+        {
+          "Path": "extension/popup.js",
+          "Sha256": "686D53BD731C1D211128DFF49B0760E7361B9E477AD0F472AB206ABAFA118618",
+          "Bytes": 2680
+        },
+        {
+          "Path": "extension/signal.wav",
+          "Sha256": "D87B20B8609A3FF5E9C4ABF6ECA79BE44785278A6E7E0351A9381D5B3AE24156",
+          "Bytes": 96044
+        },
+        {
+          "Path": "extension/style.css",
+          "Sha256": "2470ABBC01B23E27C127391652979664E5D0697C66C541736EDDCDFE6372FCD0",
+          "Bytes": 1618
+        },
+        {
+          "Path": "extension/worker.js",
+          "Sha256": "558D006FBC928154F104B519FA0B3109D0B649245D87731BD7C147C01E1343F5",
+          "Bytes": 12251
+        },
+        {
+          "Path": "src/Audio.cs",
+          "Sha256": "0EBC0BA0EF9090F7FB24213128FA91A1FBAD54C67C20DA07F3BA6C5869653953",
+          "Bytes": 19870
+        },
+        {
+          "Path": "src/Install.cs",
+          "Sha256": "5AB8AF2166DE98B54AAA0C4502CFA44974CA925294F64D77E1A605BFDC16CF37",
+          "Bytes": 6850
+        }
+      ]
+    },
+    {
+      "Id": "Launcher",
+      "Version": "0.2.11",
+      "Files": [
+        {
+          "Path": "Abrir.cmd",
+          "Sha256": "E3F49E4102CF2CE0228E5C61CFD98E4A63F6FC467BFB6B8F93DE8AA2237E6C40",
+          "Bytes": 168
+        },
+        {
+          "Path": "Atualizar.ps1",
+          "Sha256": "3FBF2A77BF9490BB34ED2A2BDC906CA6E109D9CD5E7775A2ABD5DA8A4CF49A89",
+          "Bytes": 7894
+        },
+        {
+          "Path": "Compilar.cmd",
+          "Sha256": "46283EC33A0CF0D7D82582D6BD1189EEEE4C61787F0ED5CD1CB9B612E9A5108F",
+          "Bytes": 1106
+        },
+        {
+          "Path": "Iniciar.cmd",
+          "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559",
+          "Bytes": 210
+        },
+        {
+          "Path": "LEIA-ME.md",
+          "Sha256": "D7F8EC6E2628116827F250027EF8462B5F779CDE2671E45027585A3A70252063",
+          "Bytes": 15222
+        },
+        {
+          "Path": "Remover.cmd",
+          "Sha256": "1F40D19FBD08EECBF47C3450DF86B83F7A8A8D5A54A944D4B25FA19F2BF0A86D",
+          "Bytes": 220
+        },
+        {
+          "Path": "Version.txt",
+          "Sha256": "BBAB81DCA58F2B892DB293ACBBA7FE5731667B67876F6812E3E7B9E2253A5C51",
+          "Bytes": 7
+        },
+        {
+          "Path": "assets/eclipse.png",
+          "Sha256": "BB724D7491671E059EEC59C68FFCC60C664DC3F4BE247C1AB6AACC13EFDC5A14",
+          "Bytes": 1884856
+        },
+        {
+          "Path": "assets/launcher.ico",
+          "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5",
+          "Bytes": 369214
+        },
+        {
+          "Path": "assets/prints.png",
+          "Sha256": "C98C621D383B2FFBCC096ED2F64224F4F43F05475E638E5FFCA6A2B14F3A5948",
+          "Bytes": 3351453
+        },
+        {
+          "Path": "src/AchievementData.cs",
+          "Sha256": "74B55511E27A4924779354981D06511D97BE9E9478E1F1848EC19C99EA7B29D1",
+          "Bytes": 4617
+        },
+        {
+          "Path": "src/AchievementView.cs",
+          "Sha256": "18CAA7966323DB95E70271F72FC9CDF221B217D2CD7AC3BD8D985E812DA7DF53",
+          "Bytes": 13030
+        },
+        {
+          "Path": "src/Art.cs",
+          "Sha256": "AF1F38A23DBE0A57DFD2BC7CBC0B9A146B19B2D1E4CBD4F3048A8F49B0E046DC",
+          "Bytes": 13984
+        },
+        {
+          "Path": "src/Catalog.cs",
+          "Sha256": "1562C40C8F39DF3E20292984C0C8BCB0D91190D65D5FED03FDB5E854CAEAF559",
+          "Bytes": 4162
+        },
+        {
+          "Path": "src/Contract.cs",
+          "Sha256": "3DBCCDB4A1D9E63F65CD55CF0E191FC584033B5E049C64B7DAB930BDD5F1FB96",
+          "Bytes": 4291
+        },
+        {
+          "Path": "src/Deck.cs",
+          "Sha256": "96C66AA9549428CF94A15C825CE6B7B421A8B04146B9E4D19AB34F28756CFB03",
+          "Bytes": 7774
+        },
+        {
+          "Path": "src/DeckTests.cs",
+          "Sha256": "DD7FE15C85CC89B172F030F0692F5C1016301D94EFFC22B1B060291F6A817BF2",
+          "Bytes": 23523
+        },
+        {
+          "Path": "src/Launcher.cs",
+          "Sha256": "54ED2BDBD73D22AD33C24F7435B2BE416D7B4D22AAB738011F4C63F45AA57B7B",
+          "Bytes": 28757
+        },
+        {
+          "Path": "src/PassiveWindow.cs",
+          "Sha256": "994F225A100EE130505609FEF07880A136911AD8CCD1775C12C11F5F17FB1ED1",
+          "Bytes": 3491
+        },
+        {
+          "Path": "src/Screen.cs",
+          "Sha256": "EA5927286FAD0DE9F7FA05BFA96E45FC40DA9A455DA058AA38C13156CE1B5626",
+          "Bytes": 18016
+        },
+        {
+          "Path": "src/VaultWire.cs",
+          "Sha256": "CF58B77D60506F751D59E3288F42E602118E9FF3C8825EA6C0B0EEFAECFD2827",
+          "Bytes": 3872
+        }
+      ]
+    },
+    {
+      "Id": "Library",
+      "Version": "0.1.3",
+      "Files": [
+        {
+          "Path": "Abrir.cmd",
+          "Sha256": "6BB227041D6922BA6ED396D61A5004C534C45CBA7F52168A0AB23C5122C2C007",
+          "Bytes": 74
+        },
+        {
+          "Path": "Atualizar.ps1",
+          "Sha256": "9DBAC4656BB317BC3816A2D159EA528F7195A7D5EAD5DDCA485E4E773F98D040",
+          "Bytes": 6986
+        },
+        {
+          "Path": "Compilar.cmd",
+          "Sha256": "8AFBDA5AB29F622E5551B6607B0B74F8F61F033B22DA60D2B9A475229E4D8E5A",
+          "Bytes": 1025
+        },
+        {
+          "Path": "Iniciar.cmd",
+          "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559",
+          "Bytes": 210
+        },
+        {
+          "Path": "LEIA-ME.md",
+          "Sha256": "4042414236E8CCB8DC8E3468F98CEB32D78EC5AD1B0F0D63093065C04CB4829C",
+          "Bytes": 6888
+        },
+        {
+          "Path": "Remover.cmd",
+          "Sha256": "9A7EC4CB1278D611CB8CCCDBAAD0A066E75D52812F4A5C7199CFE06350A195E4",
+          "Bytes": 219
+        },
+        {
+          "Path": "Version.txt",
+          "Sha256": "2D2454EF0EDEB462A6CE8B25D387AAA74DF08093D5CEA0428A10CE55510C6326",
+          "Bytes": 6
+        },
+        {
+          "Path": "assets/library.ico",
+          "Sha256": "6316AA09AA3762965CB54208418C4890A64BBB7A30DBB5E38A62829998F08AA5",
+          "Bytes": 369214
+        },
+        {
+          "Path": "src/AchievementData.cs",
+          "Sha256": "74B55511E27A4924779354981D06511D97BE9E9478E1F1848EC19C99EA7B29D1",
+          "Bytes": 4617
+        },
+        {
+          "Path": "src/AchievementSync.cs",
+          "Sha256": "3713BF4553D6C3475657FFD7DABEAD2F6BA6B3406702F1B7A441879335AE8EC4",
+          "Bytes": 18538
+        },
+        {
+          "Path": "src/Catalog.cs",
+          "Sha256": "1562C40C8F39DF3E20292984C0C8BCB0D91190D65D5FED03FDB5E854CAEAF559",
+          "Bytes": 4162
+        },
+        {
+          "Path": "src/Core.cs",
+          "Sha256": "D0C2D257EAC8F883D741B6501E3B774A0C28AC90763393451D3484CDEE28A6D4",
+          "Bytes": 12685
+        },
+        {
+          "Path": "src/LibraryApp.cs",
+          "Sha256": "0E6DE63D26D62CC3C30EDCD5CE396504EDB495576E87E6FCBC1A4D4A3EC70B1C",
+          "Bytes": 9449
+        },
+        {
+          "Path": "src/LibraryTests.cs",
+          "Sha256": "D06E9BE22F65B549763E942577A1616D1B52F5383C2CB70DD1C6F51CAD461F5C",
+          "Bytes": 14833
+        },
+        {
+          "Path": "src/Sync.cs",
+          "Sha256": "9935B5ACED4A0E054576EB3F021770C4799FA06DD1CC234C121620FBDB82193B",
+          "Bytes": 20378
+        }
+      ]
+    },
+    {
+      "Id": "Vault",
+      "Version": "0.1.0",
+      "Files": [
+        {
+          "Path": "Abrir.cmd",
+          "Sha256": "CAF7CA521B06E721E387160775E394E5EC69A6B8627788B18DD58DECB2E4A8D3",
+          "Bytes": 72
+        },
+        {
+          "Path": "Atualizar.ps1",
+          "Sha256": "77E278C5CC58F813C3ECCB20BB7CA6C46232C472F69DE91FD60C84ABACB2B173",
+          "Bytes": 6882
+        },
+        {
+          "Path": "Compilar.cmd",
+          "Sha256": "0E69B6A318DF8395A65ED6D66648DAE01ACF94466C01E132936ADAC205567B99",
+          "Bytes": 821
+        },
+        {
+          "Path": "Iniciar.cmd",
+          "Sha256": "8622AEC226352680E3B2765B03B0AF0F06527A7C58D7EB72AC80E1C729D2E559",
+          "Bytes": 210
+        },
+        {
+          "Path": "LEIA-ME.md",
+          "Sha256": "1E5B57D58D674F1E37271845987A7FE3075E17F6629A0ECFBE2428DEDFABD2EF",
+          "Bytes": 3208
+        },
+        {
+          "Path": "Remover.cmd",
+          "Sha256": "266DDD1C371C4FB516AA851A9621FD0C9B6F6C292BFF2D1ECD562D7E1C7CA437",
+          "Bytes": 217
+        },
+        {
+          "Path": "Version.txt",
+          "Sha256": "E9DD8507F4BF0C6F42458E41AEA833AD0BD3F6127272335EEE9BF4D58541ED67",
+          "Bytes": 6
+        },
+        {
+          "Path": "assets/MANIFEST-LICENSE.txt",
+          "Sha256": "DBA5A9BDC2280142B90A68FCD76134F48E6C765F14BFDE7356B19B55370B27AA",
+          "Bytes": 1089
+        },
+        {
+          "Path": "assets/save-rules.jsonl",
+          "Sha256": "B1CA90BA1C532F41CE261CBE42E40DD12260A8D3E5448F03EDA5EE3CA8AA6739",
+          "Bytes": 2079528
+        },
+        {
+          "Path": "assets/vault.ico",
+          "Sha256": "A427379AB1900861D89E328807CAFC8AEA0EE4F8E6673060D69EA69659FB2040",
+          "Bytes": 19429
+        },
+        {
+          "Path": "src/App.cs",
+          "Sha256": "02CA53F0BFFA2CB1567641E9694224E47A661A72365D35DBF18DA65F51CC1CDF",
+          "Bytes": 18818
+        },
+        {
+          "Path": "src/Discovery.cs",
+          "Sha256": "D03556A1F7FA1704A23088246DC08A9D31E1AF53E7309B58E2EFE9E6989A460D",
+          "Bytes": 13974
+        },
+        {
+          "Path": "src/Engine.cs",
+          "Sha256": "EEBED36F6E299942F6F18517D37BCCF34C1880BB8ED2358C2091F6E71185962D",
+          "Bytes": 22103
+        },
+        {
+          "Path": "src/Input.cs",
+          "Sha256": "7543414F5C13FDFC6AD4D3D5C0638C3F029D01714A412C94ABC0C232F0531B00",
+          "Bytes": 2367
+        },
+        {
+          "Path": "src/VaultTests.cs",
+          "Sha256": "35EF95B487820D0DEC188A0DB5D9DD8A0C13636999430ED5A354ABFA0C91FBDA",
+          "Bytes": 4861
+        },
+        {
+          "Path": "src/VaultWire.cs",
+          "Sha256": "CF58B77D60506F751D59E3288F42E602118E9FF3C8825EA6C0B0EEFAECFD2827",
+          "Bytes": 3872
+        }
+      ]
+    },
+    {
+      "Id": "Hub",
+      "Version": "0.1.0",
+      "Files": [
+        {
+          "Path": "Abrir.cmd",
+          "Sha256": "64E05F6921C59A9CEC79DD4091253C9C489693DA76668DE450A45E3961344830",
+          "Bytes": 138
+        },
+        {
+          "Path": "Atualizar.ps1",
+          "Sha256": "01DA8EC377514983B0C101483E23B387619DAC845D6542A62E52D53E8A3FC507",
+          "Bytes": 3775
+        },
+        {
+          "Path": "Hub.ps1",
+          "Sha256": "BA13F570F39BFDD9589342BF2E18A889521E7731C3C28425036B5016F0765935",
+          "Bytes": 20084
+        },
+        {
+          "Path": "Iniciar.cmd",
+          "Sha256": "63E09700537A299CCF09169B4EE364EB3A14B6282621A76D8771A8E221BC3119",
+          "Bytes": 123
+        },
+        {
+          "Path": "LEIA-ME.md",
+          "Sha256": "2921EE9F60CBEEF628F0C01ACF75A3837F831FDFF5FBD5A2C4D4BCC90C8295B0",
+          "Bytes": 1008
+        },
+        {
+          "Path": "Version.txt",
+          "Sha256": "E9DD8507F4BF0C6F42458E41AEA833AD0BD3F6127272335EEE9BF4D58541ED67",
+          "Bytes": 6
+        }
+      ]
+    }
+  ]
+}
