@@ -45,7 +45,7 @@ jobs:
           if($LASTEXITCODE -ne 0){throw 'Hub tests failed'}
       - name: Build packages
         shell: pwsh
-        run: python tools/package.py --release "aeon-${{ github.sha }}"
+        run: python tools/package.py --verify --release "aeon-${{ github.sha }}"
       - name: Publish versioned release
         shell: pwsh
         env:

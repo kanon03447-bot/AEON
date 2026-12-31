@@ -12,7 +12,7 @@ def build():
         base=ROOT/("AEON-"+mid)
         version=(base/"Version.txt").read_text().strip()
         records=[]
-        for p in sorted(base.rglob("*")):
+        for p in sorted(base.rglob("*"),key=lambda p:p.relative_to(base).as_posix()):
             if p.is_file() and allowed(p):
                 assert not p.is_symlink(),p
                 data=p.read_bytes()
@@ -26,7 +26,12 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--release",help="Immutable aeon-<commit SHA> tag");ap.add_argument("--out",default="dist");ap.add_argument("--verify",action="store_true")
     a=ap.parse_args();c=build()
     if a.verify:
-        assert json.loads((ROOT/"catalog.json").read_text())==c,"Catalog outdated; run python tools/package.py"
+        old=json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
+        if old!=c:
+            expected={m["Id"]+"/"+f["Path"]:(f["Sha256"],f["Bytes"]) for m in old["Modules"] for f in m["Files"]}
+            actual={m["Id"]+"/"+f["Path"]:(f["Sha256"],f["Bytes"]) for m in c["Modules"] for f in m["Files"]}
+            print("Catalog differences:", sorted(k for k in expected.keys()|actual.keys() if expected.get(k)!=actual.get(k)))
+            raise SystemExit("Catalog outdated; run python tools/package.py")
     elif not a.release: output(c,ROOT/"catalog.json")
     if a.release:
         out=ROOT/a.out;out.mkdir(parents=True,exist_ok=True);c["Tag"]=a.release

@@ -528,7 +528,7 @@
     },
     {
       "Id": "Hub",
-      "Version": "0.1.0",
+      "Version": "0.1.1",
       "Files": [
         {
           "Path": "Abrir.cmd",
@@ -537,12 +537,12 @@
         },
         {
           "Path": "Atualizar.ps1",
-          "Sha256": "01DA8EC377514983B0C101483E23B387619DAC845D6542A62E52D53E8A3FC507",
-          "Bytes": 3775
+          "Sha256": "73909346F50855E412EC3630E0B63041FDC242CC934D4230AAB54610F44D64CF",
+          "Bytes": 3773
         },
         {
           "Path": "Hub.ps1",
-          "Sha256": "BA13F570F39BFDD9589342BF2E18A889521E7731C3C28425036B5016F0765935",
+          "Sha256": "6A09CF282E92B390AB7349272382FFA7973781AE400D81A3B42176A6789B9F75",
           "Bytes": 20084
         },
         {
@@ -552,12 +552,12 @@
         },
         {
           "Path": "LEIA-ME.md",
-          "Sha256": "2921EE9F60CBEEF628F0C01ACF75A3837F831FDFF5FBD5A2C4D4BCC90C8295B0",
+          "Sha256": "9C1A27A363EEDB5AD4C587EB9AA62CDC13865C263808B7E9788977401C7FB9AC",
           "Bytes": 1008
         },
         {
           "Path": "Version.txt",
-          "Sha256": "E9DD8507F4BF0C6F42458E41AEA833AD0BD3F6127272335EEE9BF4D58541ED67",
+          "Sha256": "80447316529FC62014FBAA047FB67C51AC30E32830CDA370405349D8D66D196C",
           "Bytes": 6
         }
       ]

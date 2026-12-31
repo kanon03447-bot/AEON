@@ -69,7 +69,7 @@ function Read-Catalog{
 function Fetch([string]$url,[string]$path,[long]$limit){
  if(!(Plain $path)){throw 'Caminho de download invalido.'}
  $request=[Net.HttpWebRequest]::Create($url)
- $request.UserAgent='AEON-Hub/0.1.0';$request.Timeout=30000;$request.ReadWriteTimeout=30000;$request.MaximumAutomaticRedirections=5
+ $request.UserAgent='AEON-Hub/0.1.1';$request.Timeout=30000;$request.ReadWriteTimeout=30000;$request.MaximumAutomaticRedirections=5
  $response=$request.GetResponse()
  try{
   if($response.ResponseUri.Scheme -ne 'https' -or $response.ContentLength -gt $limit){throw 'Download invalido.'}

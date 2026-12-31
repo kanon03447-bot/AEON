@@ -12,7 +12,7 @@ Ferramentas independentes para jogos no Windows x64.
 | Hub | Instalação e atualização dos módulos |
 
 ## Instalar
-Baixe o **AEON-Hub** nos [Releases](https://github.com/kanon03447-bot/AEON/releases), extraia e execute `Iniciar.cmd`. Se ainda não houver uma release, baixe o código-fonte do repositório como ZIP e execute `AEON-Hub/Iniciar.cmd`. O Hub não permanece em segundo plano. Em seguida instale os módulos que quiser; o Tracker é instalado primeiro quando necessário. Audio requer a extensão do Opera GX, instalada apenas uma vez.
+Baixe o [AEON Hub (instalador)](https://github.com/kanon03447-bot/AEON/raw/main/bootstrap/AEON-Hub.zip), extraia e execute `Iniciar.cmd`. Os pacotes também são publicados em [Releases](https://github.com/kanon03447-bot/AEON/releases). O Hub não permanece em segundo plano. Em seguida instale os módulos que quiser; o Tracker é instalado primeiro quando necessário. Audio requer a extensão do Opera GX, instalada apenas uma vez.
 
 O Hub verifica os hashes SHA-256; os instaladores existentes fazem as substituições preservando os dados em `%LOCALAPPDATA%\AEON`. A integração Steam Cloud do Vault não altera as configurações da Steam; o save ativo é o único que a Steam sincroniza. O Overlay experimental está fora da distribuição padrão.
 

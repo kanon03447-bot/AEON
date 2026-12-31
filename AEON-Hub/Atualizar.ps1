@@ -50,7 +50,7 @@ try{
   $w=New-Object -ComObject WScript.Shell;$s=$w.CreateShortcut($shortcut)
   $s.TargetPath=(Join-Path $target 'Abrir.cmd');$s.WorkingDirectory=$target;$s.Description='Gerenciar AEON';$s.Save()
  }catch{}
- Start-Process powershell.exe -ArgumentList @('-NoProfile','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',('\"'+(Join-Path $target 'Hub.ps1')+'\"')) -WindowStyle Hidden
+ Start-Process powershell.exe -ArgumentList @('-NoProfile','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',('"'+(Join-Path $target 'Hub.ps1')+'"')) -WindowStyle Hidden
  exit 0
 }catch{Write-Host "ERRO: $($_.Exception.Message)" -ForegroundColor Red;exit 1}
 finally{if(Test-Path -LiteralPath $stage){if(Plain $stage){Remove-Item -LiteralPath $stage -Recurse -Force}};if($held){$mutex.ReleaseMutex()};$mutex.Dispose()}
