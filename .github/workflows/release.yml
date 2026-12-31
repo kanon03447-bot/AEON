@@ -1,7 +1,7 @@
 name: AEON release
 on:
   push:
-    branches: [main]
+    branches: [main, security-validation]
     paths:
       - 'AEON-*/**'
       - 'catalog.json'
@@ -70,6 +70,7 @@ jobs:
             Write-Host 'Defender custom scan completed; no new detection reported by runner.'
           }else {Write-Warning 'Defender unavailable or inactive on this hosted runner; no antivirus verdict.'}
       - name: Publish versioned release
+        if: github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
