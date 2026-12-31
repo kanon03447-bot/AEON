@@ -1,0 +1,29 @@
+name: Hub security review
+on:
+  push:
+    branches: [hub-review-20261231]
+    paths:
+      - 'hub-review/**'
+      - '.github/workflows/hub-review.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile review candidate
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          & $csc /nologo /target:winexe /platform:x64 /codepage:65001 /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll /out:hub-review\AEONHub.exe hub-review\Hub.cs
+          if($LASTEXITCODE -ne 0){throw 'Compilation failed'}
+      - name: Isolated self-tests
+        shell: powershell
+        run: |
+          $p=Start-Process .\hub-review\AEONHub.exe -ArgumentList '--self-test' -Wait -PassThru
+          if($p.ExitCode -ne 0){throw 'Failed deterministic self-test'}
+          Write-Output 'PASS: schema, module allowlist, versions, SHA-256 and local markers'
+          Get-FileHash .\hub-review\AEONHub.exe -Algorithm SHA256
