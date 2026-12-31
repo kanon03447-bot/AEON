@@ -37,3 +37,28 @@ jobs:
             hub-review/README.md
           if-no-files-found: error
           retention-days: 7
+
+  publish:
+    needs: compile
+    runs-on: windows-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AEON-Hub-review-0.2.0
+          path: hub-package
+      - name: Publish separate Hub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $tag='hub-v0.2.0'
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if($LASTEXITCODE -eq 0){throw 'Tag already exists; not overwriting an existing release'}
+          Compress-Archive -LiteralPath hub-package/AEONHub.exe,hub-package/README.md -DestinationPath AEON-Hub-v0.2.0.zip
+          (Get-FileHash AEON-Hub-v0.2.0.zip -Algorithm SHA256).Hash | Set-Content -Encoding ascii AEON-Hub-v0.2.0.sha256.txt
+          gh release create $tag AEON-Hub-v0.2.0.zip AEON-Hub-v0.2.0.sha256.txt --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "AEON Hub 0.2.0 - revisão de segurança" --latest=false --notes "Hub C# portátil. Compilação e autotestes isolados no Windows aprovados. Consulta de versões, RAM e SHA-256. Não contém o instalador anterior, não executa downloads e não altera os outros módulos. Sem assinatura digital ou laudo antivírus; não ignore alertas de proteção. Instalação automática suspensa."
+          if($LASTEXITCODE -ne 0){throw 'Release publication failed'}
