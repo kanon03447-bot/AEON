@@ -5,6 +5,7 @@ param(
  [switch]$SelfTest
 )
 $ErrorActionPreference='Stop'
+try{[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$OutputEncoding=[Console]::OutputEncoding}catch{}
 $root=Join-Path $env:LOCALAPPDATA 'AEON'
 $programs=Join-Path $root 'Programs'
 $hubData=Join-Path $root 'Hub'
@@ -69,13 +70,23 @@ function Read-Catalog{
 function Fetch([string]$url,[string]$path,[long]$limit){
  if(!(Plain $path)){throw 'Caminho de download invalido.'}
  $request=[Net.HttpWebRequest]::Create($url)
- $request.UserAgent='AEON-Hub/0.1.1';$request.Timeout=30000;$request.ReadWriteTimeout=30000;$request.MaximumAutomaticRedirections=5
+ $request.UserAgent='AEON-Hub/0.1.2';$request.Timeout=30000;$request.ReadWriteTimeout=30000;$request.MaximumAutomaticRedirections=5
  $response=$request.GetResponse()
  try{
   if($response.ResponseUri.Scheme -ne 'https' -or $response.ContentLength -gt $limit){throw 'Download invalido.'}
   $src=$response.GetResponseStream();$dst=[IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
   try{$buf=New-Object byte[] 65536;$total=0L;while(($n=$src.Read($buf,0,$buf.Length)) -gt 0){$total+=$n;if($total -gt $limit){throw 'Download excede o limite.'};$dst.Write($buf,0,$n)}}finally{$dst.Dispose();$src.Dispose()}
  }finally{$response.Dispose()}
+}
+function Commit-Catalog([string]$tmp,[string]$dest){
+ if(!(Plain $tmp) -or !(Plain $dest)){throw 'Caminho de catalogo invalido.'}
+ if(Test-Path -LiteralPath $dest){
+  $backup=Join-Path (Split-Path -Parent $dest) ('catalog-backup-'+[guid]::NewGuid().ToString('N')+'.tmp')
+  # Windows PowerShell 5.1 marshals a null string as an empty backup path.
+  # Pass a real path to the atomic File.Replace overload.
+  [IO.File]::Replace($tmp,$dest,$backup)
+  try{if(Test-Path -LiteralPath $backup){Remove-Item -LiteralPath $backup -Force}}catch{}
+ }else{[IO.File]::Move($tmp,$dest)}
 }
 function Refresh-Catalog{
  if(!(Plain $hubData) -or !(Plain $cache)){throw 'Pasta Hub invalida.'}
@@ -85,7 +96,7 @@ function Refresh-Catalog{
   try{Fetch "$release/latest/download/aeon-catalog.json" $tmp 2MB}
   catch {if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Force};Fetch "$raw/catalog.json" $tmp 2MB}
   $c=Validate-Catalog (Get-Content -LiteralPath $tmp -Raw|ConvertFrom-Json)
-  if(Test-Path -LiteralPath $cache){[IO.File]::Replace($tmp,$cache,$null)}else{[IO.File]::Move($tmp,$cache)}
+  Commit-Catalog $tmp $cache
   return $c
  }finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Force}}
 }
@@ -180,6 +191,16 @@ if($SelfTest){
  if(!(SafeRel 'src/App.cs') -or (SafeRel '../save.dat') -or (SafeRel '/Windows') -or (SafeRel 'x/CON') -or (SafeRel 'a//b') -or (SafeRel 'x/abc.') -or (SafeRel 'C:/x')){throw 'SafeRel test failed'}
  $fixture=Join-Path (Split-Path -Parent $PSScriptRoot) 'catalog.json'
  if(Test-Path -LiteralPath $fixture){$valid=Validate-Catalog (Get-Content -LiteralPath $fixture -Raw|ConvertFrom-Json);foreach($m in $valid.Modules){foreach($rec in $m.Files){Check-File (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) ("AEON-"+$m.Id)) $rec.Path) $rec}};Write-Output 'PASS: catalog and all source file SHA256 hashes'}
+ $test=Join-Path ([IO.Path]::GetTempPath()) ('aeon-hub-catalog-'+[guid]::NewGuid().ToString('N'))
+ [void](New-Item -ItemType Directory -Path $test)
+ try{
+  $dest=Join-Path $test 'catalog.json';$tmp=Join-Path $test 'next.tmp'
+  [IO.File]::WriteAllText($tmp,'first');Commit-Catalog $tmp $dest
+  if([IO.File]::ReadAllText($dest) -ne 'first'){throw 'Initial catalog failed'}
+  [IO.File]::WriteAllText($tmp,'second');Commit-Catalog $tmp $dest
+  if([IO.File]::ReadAllText($dest) -ne 'second' -or (Test-Path -LiteralPath $tmp) -or @(Get-ChildItem -LiteralPath $test).Count -ne 1){throw 'Catalog replacement failed'}
+  Write-Output 'PASS: initial catalog and repeat atomic replacement'
+ }finally{Remove-Item -LiteralPath $test -Recurse -Force}
  Write-Output 'PASS: ZIP path validation'
  exit 0
 }
@@ -269,7 +290,7 @@ function Begin-Job([string]$action,[string[]]$ids){
   if($ids){$args+=@('-Ids',(Quote ($ids -join ',')))}
   $self=($action -eq 'Install' -and $ids -contains 'Hub')
   if($self){$args+=@('-WaitPid',"$PID");$script:selfUpdating=$true}
-  $script:job=Start-Process powershell.exe -ArgumentList $args -WindowStyle Hidden -RedirectStandardOutput $script:jobLog -RedirectStandardError $script:jobErr -PassThru
+  $script:job=Start-Process powershell.exe -ArgumentList $args -WorkingDirectory $hubData -WindowStyle Hidden -RedirectStandardOutput $script:jobLog -RedirectStandardError $script:jobErr -PassThru
   $status.Text='Trabalhando...  '+($ids -join ', ');Set-Buttons
   if($self){$form.Close()}
  }catch{$status.Text=$_.Exception.Message}
@@ -277,7 +298,7 @@ function Begin-Job([string]$action,[string[]]$ids){
 $clock=New-Object Windows.Forms.Timer;$clock.Interval=500
 $clock.Add_Tick({
  if($script:job -and $script:job.HasExited){
-  $result=$script:job.ExitCode;$msg=(Get-Content -LiteralPath $script:jobLog -ErrorAction SilentlyContinue|Select-Object -Last 1)
+  $result=$script:job.ExitCode;$msg=(Get-Content -LiteralPath $script:jobLog -Encoding UTF8 -ErrorAction SilentlyContinue|Select-Object -Last 1)
   if(!$msg){$msg='Operacao encerrada.'}
   if($result -ne 0){$status.ForeColor=[Drawing.Color]::Salmon}else{$status.ForeColor=$mint}
   $status.Text=$msg;$script:job.Dispose();$script:job=$null
