@@ -43,6 +43,13 @@ namespace AeonHub {
     Check(!Core.NeedsUpdate(new Package{Id="Audio",Version="0.6.0"},null,"0.2.1"),"bulk update does not install missing module");
     Check(Core.NeedsUpdate(new Package{Id="Audio",Version="0.6.0"},new Marker{Version="0.5.0"},"0.2.1"),"Audio update included");
     messages.Add("PASS: installed and portable Hub updates, bulk update and completed state");
+    DateTime now=DateTime.UtcNow;
+    var state=new Core.TrackerStatus{TrackerOnline=true,UpdatedUtc=now.ToString("o"),Games=new List<object>()};
+    Check(Core.IdleSnapshot(state,now),"idle tracker permits maintenance");
+    state.Games.Add(new object());Check(!Core.IdleSnapshot(state,now),"active game blocks maintenance");
+    state.Games.Clear();state.UpdatedUtc=now.AddMinutes(-1).ToString("o");Check(!Core.IdleSnapshot(state,now),"stale tracker blocks maintenance");
+    state.UpdatedUtc=now.ToString("o");state.TrackerOnline=false;Check(!Core.IdleSnapshot(state,now),"offline tracker blocks maintenance");
+    messages.Add("PASS: cooperative maintenance refuses active games or stale tracker state");
     string clean=Path.Combine(root,"retired-clean");Directory.CreateDirectory(clean);
     File.WriteAllText(Path.Combine(clean,"old.exe"),"old");File.WriteAllText(Path.Combine(clean,"aeon-install.json"),"marker");
     var inv=new Marker{Product="AEON.Hub",Version="0.2.0",Files=new List<Record>{new Record{Path="old.exe",Sha256=Core.Sha(Path.Combine(clean,"old.exe"))}}};
