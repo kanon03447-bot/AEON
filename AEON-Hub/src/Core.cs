@@ -20,7 +20,7 @@ namespace AeonHub {
  public sealed class Catalog { public int Schema; public string Tag; public List<Package> Modules; }
  public sealed class Marker { public string Product,Version; public int LauncherProtocol,LibraryProtocol,VaultProtocol; public List<Record> Files; }
  public static class Core {
-  public const string Version="0.2.1", Repo="https://github.com/kanon03447-bot/AEON";
+  public const string Version="0.2.2", Repo="https://github.com/kanon03447-bot/AEON";
   public static readonly string[] Ids={"Tracker","Audio","Launcher","Library","Vault","Hub"};
   public static readonly Dictionary<string,string[]> Runtime=new Dictionary<string,string[]>{
    {"Tracker",new[]{"AEONTracker.exe","AEONMonitor.exe","assets/tracker.ico","assets/monitor.ico","Version.txt","LEIA-ME.md"}},
@@ -146,12 +146,82 @@ namespace AeonHub {
    foreach(var p in Process.GetProcessesByName(proc))using(p){try{if(!p.HasExited&&p.SessionId==Process.GetCurrentProcess().SessionId)return true;}catch{return true;}}
    return false;
   }
+  public sealed class TrackerStatus {public bool TrackerOnline;public string UpdatedUtc;public List<object> Games;}
+  public static bool IdleSnapshot(TrackerStatus s,DateTime now){
+   DateTime stamp;
+   return s!=null&&s.TrackerOnline&&s.Games!=null&&s.Games.Count==0&&DateTime.TryParse(s.UpdatedUtc,null,System.Globalization.DateTimeStyles.RoundtripKind,out stamp)&&Math.Abs((now-stamp.ToUniversalTime()).TotalSeconds)<=25;
+  }
+  public sealed class Maintenance:IDisposable {
+   readonly Dictionary<string,List<Process>> processes=new Dictionary<string,List<Process>>();
+   readonly HashSet<string> restore=new HashSet<string>();
+   readonly string[] names={"Tracker","Monitor","Launcher","Library","Vault","Audio"};
+   bool closing;
+   public readonly List<string> Warnings=new List<string>();
+   static string Module(string name){return name=="Monitor"?"Tracker":name;}
+   static string Executable(string name){return Path.Combine(Folder(Module(name)),"AEON"+name+".exe");}
+   public Maintenance(){
+    try{
+     foreach(var name in names){
+      var group=new List<Process>();processes[name]=group;
+      foreach(var p in Process.GetProcessesByName("AEON"+name)){
+       try{
+        if(p.SessionId!=Process.GetCurrentProcess().SessionId||p.HasExited){p.Dispose();continue;}
+        if(!Same(Path.GetFullPath(p.MainModule.FileName),Path.GetFullPath(Executable(name))))throw new IOException("Instancia "+name+" fora da instalacao gerenciada; feche-a manualmente.");
+        if(Installed(Module(name))==null)throw new IOException("Instalacao ativa nao reconhecida: "+name);
+        group.Add(p);
+        if(name=="Tracker"||name=="Audio"||p.MainWindowHandle!=IntPtr.Zero)restore.Add(name);
+       }catch{p.Dispose();throw;}
+      }
+     }
+     if(processes["Tracker"].Count>0){
+      TrackerStatus state;
+      try{state=Read<TrackerStatus>(Path.Combine(Root,"Tracker","state.json"));}catch{throw new IOException("Tracker sem estado atualizado. Aguarde e tente novamente.");}
+      if(!IdleSnapshot(state,DateTime.UtcNow))throw new IOException("Feche os jogos ou aguarde o Tracker confirmar que nao ha jogo ativo.");
+     }
+    }catch{Dispose();throw;}
+   }
+   static string Signal(string name){
+    if(name=="Tracker")return "AEONTrackerStop_";
+    if(name=="Audio")return "AEONModuleStop_Audio_";
+    if(name=="Library")return "AEONLibraryStop_";
+    return null;
+   }
+   public void CloseModules(){
+    closing=true;
+    foreach(var name in names){
+     var group=processes[name];if(group.All(p=>p.HasExited))continue;
+     string signal=Signal(name);
+     if(signal!=null)try{using(var ev=EventWaitHandle.OpenExisting("Local\\"+signal+Sid()))ev.Set();}catch(WaitHandleCannotBeOpenedException){}
+     foreach(var p in group)if(!p.HasExited&&p.MainWindowHandle!=IntPtr.Zero)p.CloseMainWindow();
+     foreach(var p in group)if(!p.HasExited&&!p.WaitForExit(20000))throw new IOException("AEON "+name+" ainda ocupado. Nada foi forcado; tente novamente depois.");
+    }
+   }
+   public void Dispose(){
+    if(closing){
+     foreach(var name in names){
+      if(!restore.Contains(name)||Running("AEON"+name))continue;
+      // Tracker owns managed Audio; it will reopen it if Opera is active.
+      if(name=="Audio"&&restore.Contains("Tracker"))continue;
+      if(name=="Launcher")continue;
+      try{
+       string id=Module(name);Verified(id);
+       string exe=name=="Launcher"?Executable("Tracker"):Executable(name);
+       string args=name=="Tracker"?(restore.Contains("Launcher")?"--launcher":"--quiet"):"";
+       Process.Start(new ProcessStartInfo(exe,args){WorkingDirectory=Folder(name=="Launcher"?"Tracker":id),UseShellExecute=true});
+      }catch(Exception e){Warnings.Add("Nao foi possivel reabrir "+name+": "+e.Message);}
+     }
+     closing=false;
+    }
+    foreach(var group in processes.Values)foreach(var p in group)p.Dispose();
+   }
+  }
+  public static bool AudioBrowserOpen(){return Running("opera")||Running("opera_gx");}
   public static void EnsureIdle(string id){
    if(id=="Hub"){foreach(var p in Process.GetProcessesByName("AEONHub"))using(p){if(p.Id!=Process.GetCurrentProcess().Id&&!p.HasExited&&p.SessionId==Process.GetCurrentProcess().SessionId)throw new IOException("Feche a outra janela do Hub.");}}
    if(id!="Hub"&&Running("AEONTracker"))throw new IOException("Feche o Tracker pela bandeja e termine os jogos antes de instalar ou remover.");
    if(id=="Tracker"&&Running("AEONMonitor"))throw new IOException("Feche o painel do Tracker.");
    if(id!="Hub"&&Running("AEON"+id))throw new IOException("Feche o AEON "+id+".");
-   if(id=="Audio"&&(Running("opera")||Running("opera_gx")))throw new IOException("Feche o Opera antes de atualizar a extensao.");
+   if(id=="Audio"&&AudioBrowserOpen())throw new IOException("Feche o Opera antes de atualizar a extensao.");
   }
   public static void Verified(string id){
    var m=Installed(id);if(m==null||m.Files==null||m.Files.Count==0)throw new IOException("Instalacao antiga sem inventario. Atualize para verificar os arquivos.");
