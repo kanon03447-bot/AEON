@@ -528,37 +528,37 @@
     },
     {
       "Id": "Hub",
-      "Version": "0.1.2",
+      "Version": "0.2.0",
       "Files": [
         {
-          "Path": "Abrir.cmd",
-          "Sha256": "92331A81B76E2F55B3C0A91549F5BB4DB45C8A95F3DF166E3E2F81D065993D75",
-          "Bytes": 169
-        },
-        {
-          "Path": "Atualizar.ps1",
-          "Sha256": "7451A10B3FCADDCFF7D158439C953151576CA2BE111E2E2F13E7A3AA3F0D9FB7",
-          "Bytes": 3797
-        },
-        {
-          "Path": "Hub.ps1",
-          "Sha256": "05C216B4DBEE832D085B3846BD049F7FE00CABA75FB310141B999146034DCF10",
-          "Bytes": 21468
-        },
-        {
-          "Path": "Iniciar.cmd",
-          "Sha256": "63E09700537A299CCF09169B4EE364EB3A14B6282621A76D8771A8E221BC3119",
-          "Bytes": 123
+          "Path": "Compilar.cmd",
+          "Sha256": "9BFBEC04DA9CC5CC09E4BE0A8C857526E52AFF0741D366E6A74FE9DE287A765C",
+          "Bytes": 594
         },
         {
           "Path": "LEIA-ME.md",
-          "Sha256": "75229CF2BF869668FD8973E0740443B55744384916B99F6B1C331002B039A733",
-          "Bytes": 1008
+          "Sha256": "AE4336525A8743AA3F428C511058DCF82904EE8B3DF58138B1C2248CD742389B",
+          "Bytes": 1605
         },
         {
           "Path": "Version.txt",
-          "Sha256": "297B50F08386D3521F8FDAF2F78EB8D9D0ACDF452D2E61596905FBA37208C792",
+          "Sha256": "1F930DD1F133C1F97A94FE3ACB8DB34372CF4C01FFDB2B3FF4CA72F9494121E9",
           "Bytes": 6
+        },
+        {
+          "Path": "src/App.cs",
+          "Sha256": "332407F8464B14922970310E374ABE962B0D6834230DCC6198966B56C3ACA2FB",
+          "Bytes": 10604
+        },
+        {
+          "Path": "src/Core.cs",
+          "Sha256": "66F8995449156A1564B7EEFCD2BCD373224A0AFE79B4B0B5CC9408D55F77BC27",
+          "Bytes": 17257
+        },
+        {
+          "Path": "src/Tests.cs",
+          "Sha256": "EC161F00321E4F0E0F13FB43443AE8D960874F0B365D39A5275E331B171346D3",
+          "Bytes": 4110
         }
       ]
     }

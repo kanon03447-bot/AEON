@@ -12,9 +12,9 @@ Ferramentas independentes para jogos no Windows x64.
 | Hub | Instalação e atualização dos módulos |
 
 ## Instalar
-Baixe o [AEON Hub (instalador)](https://github.com/kanon03447-bot/AEON/raw/main/bootstrap/AEON-Hub.zip), extraia e execute `Iniciar.cmd`. Os pacotes também são publicados em [Releases](https://github.com/kanon03447-bot/AEON/releases). O Hub não permanece em segundo plano. Em seguida instale os módulos que quiser; o Tracker é instalado primeiro quando necessário. Audio requer a extensão do Opera GX, instalada apenas uma vez.
-
-O Hub verifica os hashes SHA-256; os instaladores existentes fazem as substituições preservando os dados em `%LOCALAPPDATA%\AEON`. A integração Steam Cloud do Vault não altera as configurações da Steam; o save ativo é o único que a Steam sincroniza. O Overlay experimental está fora da distribuição padrão.
+Baixe **AEON-Hub-v0.2.0.zip** nos [Releases](https://github.com/kanon03447-bot/AEON/releases). Extraia e abra `AEONHub.exe`, sem desativar a proteção do Windows. Use "Instalar este Hub" para substituir uma instalação anterior e adicionar ao Menu Iniciar. O catálogo da release é verificado antes de instalar.
+Não execute o pacote antigo do Hub 0.1.2 bloqueado pelo Defender. Consulte [SECURITY.md](SECURITY.md) para o resultado da auditoria e limitações.
+Os módulos são independentes e mantêm dados no diretório `%LOCALAPPDATA%\AEON`. Feche jogos e Tracker antes de instalar/atualizar; depois reabra o Tracker. A Steam Cloud não é alterada pelo Vault. Overlay não é distribuído.
 
 ## Desenvolvimento
-Cada diretório AEON-* é independente. Atualize o `Version.txt` do módulo quando publicar uma nova versão, regenere `catalog.json` com `python tools/package.py` e publique o commit. A automação monta ZIPs individuais após os testes. O Hub consulta a última release ou o catálogo verificado do repositório enquanto uma release não está disponível.
+Atualize `Version.txt`, regenere o catálogo de fontes com `python tools/package.py` e publique. GitHub Actions compila, testa, empacota somente arquivos runtime, valida os ZIPs e publica a release. O Hub consulta apenas a release; não executa scripts ou instaladores baixados.

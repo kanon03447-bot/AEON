@@ -1,7 +1,7 @@
 name: AEON release
 on:
   push:
-    branches: [main]
+    branches: [main, security-validation]
     paths:
       - 'AEON-*/**'
       - 'catalog.json'
@@ -36,17 +36,41 @@ jobs:
           Push-Location AEON-Audio
           try {
             $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-            & $csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:assets\audio.ico /out:AEONAudio-setup.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll src\Audio.cs src\Install.cs
+            & $csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32icon:assets\audio.ico /out:AEONAudio.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll src\Audio.cs src\Install.cs
             if($LASTEXITCODE -ne 0){throw 'Audio build failed'}
-            $p=Start-Process .\AEONAudio-setup.exe -Wait -PassThru -ArgumentList '--self-test'
+            $p=Start-Process .\AEONAudio.exe -Wait -PassThru -ArgumentList '--self-test'
             if($p.ExitCode -ne 0){throw 'Audio tests failed'}
           } finally {Pop-Location}
-          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File AEON-Hub\Hub.ps1 -SelfTest
-          if($LASTEXITCODE -ne 0){throw 'Hub tests failed'}
+          Push-Location AEON-Hub
+          try {
+            cmd.exe /d /c Compilar.cmd
+            if($LASTEXITCODE -ne 0){throw 'Hub tests failed'}
+          } finally {Pop-Location}
       - name: Build packages
         shell: pwsh
         run: python tools/package.py --verify --release "aeon-${{ github.sha }}"
+      - name: Validate all runtime packages
+        shell: powershell
+        run: |
+          $p=Start-Process .\AEON-Hub\AEONHub.exe -Wait -PassThru -ArgumentList @('--verify-release', ('"'+(Join-Path $PWD 'dist')+'"'))
+          Get-Content dist\runtime-test.txt
+          if($p.ExitCode -ne 0){throw 'Runtime package validation failed'}
+          Remove-Item dist\runtime-test.txt
+      - name: Defender scan when available
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $status=Get-MpComputerStatus -ErrorAction SilentlyContinue
+          if($status -and $status.AntivirusEnabled -and $status.RealTimeProtectionEnabled){
+            $started=Get-Date
+            Start-MpScan -ScanType CustomScan -ScanPath (Join-Path $PWD 'dist')
+            $detections=Get-MpThreatDetection -ErrorAction SilentlyContinue | Where-Object {$_.InitialDetectionTime -ge $started}
+            if($detections){throw 'Defender detection in runner; release stopped'}
+            if(!(Test-Path dist\aeon-runtime.json) -or @(Get-ChildItem dist -Filter '*.zip').Count -ne 6){throw 'Package removed during scan'}
+            Write-Host 'Defender custom scan completed; no new detection reported by runner.'
+          }else {Write-Warning 'Defender unavailable or inactive on this hosted runner; no antivirus verdict.'}
       - name: Publish versioned release
+        if: github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,5 +79,20 @@ jobs:
           $files=@(Get-ChildItem dist -File | ForEach-Object FullName)
           gh release view $tag --repo "${{ github.repository }}" *> $null
           if($LASTEXITCODE -eq 0) { Write-Host "Release already exists"; exit 0 }
-          gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "AEON suite ${{ github.run_number }}" --notes "Independent Windows packages and SHA-256 catalog."
+          gh release create $tag @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "AEON suite ${{ github.run_number }}" --notes "Compiled Windows runtime packages and SHA-256 catalog. See SECURITY.md for the old Hub detection and current limitations."
           if($LASTEXITCODE -ne 0){throw 'Release upload failed'}
+
+      - name: Publish approved Hub test candidate only
+        if: github.ref == 'refs/heads/security-validation' && github.event.head_commit.message == 'Publish approved Hub 0.2.0 test candidate'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag="aeon-test-${{ github.sha }}"
+          $hub=Join-Path $PWD 'dist/AEON-Hub-v0.2.0.zip'
+          if(!(Test-Path -LiteralPath $hub)){throw 'Hub test package missing'}
+          $sum=(Get-FileHash -LiteralPath $hub -Algorithm SHA256).Hash
+          $hashFile="$hub.sha256.txt"
+          "$sum  AEON-Hub-v0.2.0.zip" | Set-Content -LiteralPath $hashFile -Encoding ascii
+          gh release create $tag $hub $hashFile --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --latest=false --title "AEON Hub 0.2.0 — security test candidate" --notes "User-approved test only. Windows functional and package tests required. Defender scan on hosted runner only if active; no independent antivirus certification. Keep all Windows protections enabled. Do not run if blocked. Stable catalog and automatic updates are not activated for this candidate. See SECURITY.md."
+          if($LASTEXITCODE -ne 0){throw 'Candidate upload failed'}
