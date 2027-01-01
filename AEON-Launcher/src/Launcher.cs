@@ -9,7 +9,7 @@ using System.Threading;
 using System.Windows.Forms;
 using System.Reflection;
 [assembly:AssemblyProduct("AEON Launcher")]
-[assembly:AssemblyVersion("0.2.11.0")]
+[assembly:AssemblyVersion("0.2.12.0")]
 namespace Aeon {
  public sealed class TrackerInstall {public string Product;public int LauncherProtocol;}
  static class Launcher {
@@ -75,7 +75,8 @@ namespace Aeon {
   int attempt;
   long nextReply;
   PlayMessage pending;
-  Process achievementWorker,vaultWindow;EventWaitHandle achievementCancel;
+  Process achievementWorker,vaultWindow,vaultTask;EventWaitHandle achievementCancel;
+  string vaultToken,vaultGameId,vaultCommand;long vaultPoll;
   long nextAchievementPoll;DateTime achievementStamp;
   sealed class LibraryMarker {public string Product=null,Version=null;public int LibraryProtocol=0;}
 
@@ -132,6 +133,7 @@ namespace Aeon {
    MouseWheel+=(o,e)=>{
     if(busy||exiting||(Passive&&!PassiveWindow.GameInForeground(s.View.TargetPid)))return;
     if(s.Panel=="achievements"&&s.Ach!=null){s.Ach.Move(e.Delta<0?1:-1);Invalidate();}
+    else if(s.Panel=="vault")VaultAction(e.Delta<0?"down":"up");
     else if(s.Panel=="")MoveBy(e.Delta<0?1:-1);
    };
   }
@@ -219,12 +221,13 @@ namespace Aeon {
   }
   void Frame(){
    if(exiting)return;
-   if(vaultWindow!=null){try{if(!vaultWindow.HasExited)return;}catch{}vaultWindow.Dispose();vaultWindow=null;WindowState=FormWindowState.Normal;Activate();SetForegroundWindow(Handle);active=true;nav.Reset();Invalidate();}
+   if(vaultWindow!=null){try{if(!vaultWindow.HasExited)return;}catch{}vaultWindow.Dispose();vaultWindow=null;WindowState=FormWindowState.Normal;Activate();SetForegroundWindow(Handle);active=true;nav.Reset();if(s.Panel=="vault"&&VaultWire.PanelSupported())RequestVault("list");Invalidate();}
    if(Passive&&(passiveClose.WaitOne(0)||!PassiveWindow.GameInForeground(s.View.TargetPid))){exiting=true;Close();return;}
    long now=watch.ElapsedMilliseconds;
    if(now>=check){check=now+900;if(parent.HasExited||(Passive&&PassiveWindow.ExclusiveFullscreen())){exiting=true;Close();return;}}
    // The game normally takes focus before the Tracker acknowledges its window.
    ReadResult(now);
+   if(s.Panel=="vault")PollVault(now);
    if(exiting||!active||busy)return;
    if(now>=hideMouse)HidePointer();
    int bits=pads.Read(now,!s.Capturing);
@@ -292,7 +295,7 @@ namespace Aeon {
    if(s.Panel=="achievements"&&panel!="achievements"){StopAchievementWorker();s.CloseAchievements();}
    s.Panel=panel;s.Choice=0;s.Hover="";nav.Reset();Invalidate();
   }
-  void OpenVault(){
+  void OpenVaultAdvanced(){
    var t=s.Selected;if(t==null||Passive||vaultWindow!=null)return;
    try{
     string exe=String.IsNullOrEmpty(t.L.Exe)?t.G.Exe:t.L.Exe;
@@ -300,6 +303,80 @@ namespace Aeon {
     if(child==null){Notify("Instale o AEON Vault.");return;}
     vaultWindow=child;AllowSetForegroundWindow(child.Id);ShowPointer();WindowState=FormWindowState.Minimized;
    }catch(Exception ex){Notify("Vault: "+ex.Message);}
+  }
+  VaultGame SelectedVaultGame(){
+   var t=s.Selected;if(t==null)return null;
+   string exe=String.IsNullOrEmpty(t.L.Exe)?t.G.Exe:t.L.Exe;
+   return new VaultGame{Id=t.G.Id,Name=t.Name,Root=t.G.Root,Exe=exe,Rom=t.L.Rom,Emulator=Identify.Emulator(exe??"")};
+  }
+  void OpenVault(){
+   if(Passive||s.Selected==null||vaultTask!=null)return;
+   s.Vault=null;s.VaultColumn=0;s.VaultProfile=s.VaultVersion=s.VaultAction=0;s.VaultConfirm=null;s.VaultMessage="";
+   ShowMenu("vault");if(!VaultWire.PanelSupported()){s.VaultMessage="Atualize o AEON Vault para 0.1.1.";Invalidate();return;}
+   RequestVault("list");
+  }
+  void RequestVault(string action,string profile=null,string version=null){
+   if(vaultTask!=null)return;
+   var g=SelectedVaultGame();if(g==null)return;
+   try{
+    vaultTask=VaultWire.Launch(new VaultRequest{Mode="panel",Action=action,Profile=profile,Version=version,Games=new List<VaultGame>{g}},out vaultToken);
+    if(vaultTask==null)throw new IOException("Vault indisponível ou em atualização.");
+    vaultGameId=g.Id;vaultCommand=action;vaultPoll=0;s.VaultBusy=true;s.VaultMessage="Aguarde…";Invalidate();
+   }catch(Exception ex){s.VaultMessage=ex.Message;s.VaultBusy=false;Invalidate();}
+  }
+  void PollVault(long now){
+   if(vaultTask==null||now<vaultPoll)return;vaultPoll=now+150;
+   try{if(!vaultTask.HasExited)return;}catch{}
+   try{
+    string file=VaultWire.ReplyPath(vaultToken);var reply=VaultWire.Read<VaultPanelReply>(file,null);if(File.Exists(file))File.Delete(file);
+    if(reply==null||!Identify.Same(reply.GameId,vaultGameId))throw new IOException("Vault não respondeu.");
+    if(reply.Error!=null){s.VaultMessage=reply.Error;return;}
+    var selected=s.VaultSelectedProfile;string keep=selected==null?null:selected.Id;
+    s.Vault=reply;s.VaultProfile=Math.Max(0,reply.Profiles.FindIndex(p=>p.Id==(vaultCommand=="activate"||vaultCommand=="restore"?reply.Active:keep??reply.Active)));
+    if(vaultCommand=="create")s.VaultProfile=Math.Max(0,reply.Profiles.Count-1);
+    s.VaultVersion=0;s.VaultMessage=reply.Interrupted?"Troca interrompida. Abra o Vault avançado para recuperar.":reply.Status??"";
+   }catch(Exception ex){s.VaultMessage=ex.Message;}
+   finally{vaultTask.Dispose();vaultTask=null;s.VaultBusy=false;Invalidate();}
+  }
+  string vaultConfirmAction,vaultConfirmProfile,vaultConfirmVersion;
+  void ConfirmVault(string action,string profile,string version,string message){
+   vaultConfirmAction=action;vaultConfirmProfile=profile;vaultConfirmVersion=version;s.VaultConfirm=message;s.VaultConfirmYes=false;nav.Reset();Invalidate();
+  }
+  void VaultAction(string key){
+   if(s.VaultBusy)return;
+   if(s.VaultConfirm!=null){
+    if(key=="back"||key=="vaultcancel"){s.VaultConfirm=null;Invalidate();return;}
+    if(key=="prev"||key=="next"||key=="up"||key=="down"){s.VaultConfirmYes=!s.VaultConfirmYes;Invalidate();return;}
+    if(key=="ok"||key=="vaultyes"){
+     bool yes=key=="vaultyes"||s.VaultConfirmYes;s.VaultConfirm=null;
+     if(yes)RequestVault(vaultConfirmAction,vaultConfirmProfile,vaultConfirmVersion);Invalidate();return;
+    }return;
+   }
+   if(key=="back"||key=="vaultback"){ShowMenu("details");return;}
+   if(key=="vaultadvanced"){OpenVaultAdvanced();return;}
+   if(key=="options"){RequestVault("list");return;}
+   if(s.Vault==null){if(key=="ok")OpenVaultAdvanced();return;}
+   if(key=="prev"||key=="tab-")s.VaultColumn=(s.VaultColumn+2)%3;
+   else if(key=="next"||key=="tab+")s.VaultColumn=(s.VaultColumn+1)%3;
+   else if(key=="up"||key=="down"||key=="page+"||key=="page-"){
+    int by=key=="up"?-1:key=="down"?1:key=="page+"?6:-6;
+    if(s.VaultColumn==0){s.VaultProfile=Math.Max(0,Math.Min(s.Vault.Profiles.Count-1,s.VaultProfile+by));s.VaultVersion=0;}
+    else if(s.VaultColumn==1)s.VaultVersion=Math.Max(0,Math.Min(s.VaultSelectedProfile==null?0:s.VaultSelectedProfile.Versions.Count-1,s.VaultVersion+by));
+    else s.VaultAction=Math.Max(0,Math.Min(3,s.VaultAction+by));
+   }else if(key.StartsWith("vaultprofile")){int n;if(Int32.TryParse(key.Substring(12),out n)&&n>=0&&n<s.Vault.Profiles.Count){s.VaultProfile=n;s.VaultVersion=0;s.VaultColumn=0;}}
+   else if(key.StartsWith("vaultversion")){int n;if(Int32.TryParse(key.Substring(12),out n)&&s.VaultSelectedProfile!=null&&n>=0&&n<s.VaultSelectedProfile.Versions.Count){s.VaultVersion=n;s.VaultColumn=1;key="ok";}}
+   else if(key.StartsWith("vaultaction")){int n;if(Int32.TryParse(key.Substring(11),out n)&&n>=0&&n<4){s.VaultAction=n;s.VaultColumn=2;key="ok";}}
+   if(key=="ok"){
+    var p=s.VaultSelectedProfile;
+    if(s.VaultColumn==0&&p!=null&&p.Id!=s.Vault.Active&&p.Count>0)ConfirmVault("activate",p.Id,null,"Ativar "+p.Name+"? O save atual será preservado antes da troca.");
+    if(s.VaultColumn==1&&p!=null&&s.VaultVersion<p.Versions.Count)ConfirmVault("restore",p.Id,p.Versions[s.VaultVersion].Id,"Restaurar esta versão de "+p.Name+"? O estado atual será preservado.");
+    if(s.VaultColumn==2){
+     if(s.VaultAction==0)RequestVault("backup");
+     if(s.VaultAction==1)ConfirmVault("create",null,null,"Criar um perfil separado copiando os saves atuais?");
+     if(s.VaultAction==2)RequestVault("toggle");
+     if(s.VaultAction==3)OpenVaultAdvanced();
+    }
+   }Invalidate();
   }
   void OpenAchievements(){
    var t=s.Selected;if(t==null)return;
@@ -382,6 +459,7 @@ namespace Aeon {
      if(key=="back")Store.Atomic(Deck.Files(channel+"-cancel.json"),pending);
      return;
     }
+    if(s.Panel=="vault"){VaultAction(key);return;}
     if(s.Panel=="achievements"){AchievementAction(key);return;}
     if(s.Panel=="details"&&key=="achievements"){OpenAchievements();return;}
     if(s.Panel!=""){if(s.Ready||key=="back")MenuAction(key);return;}
@@ -530,7 +608,7 @@ namespace Aeon {
   }
   protected override void OnPaint(PaintEventArgs e){s.Draw(e.Graphics,ClientSize.Width,ClientSize.Height);}
   protected override void OnFormClosed(FormClosedEventArgs e){
-   exiting=true;clock.Stop();clock.Dispose();if(passiveClose!=null)passiveClose.Dispose();StopAchievementWorker();if(vaultWindow!=null){vaultWindow.Dispose();vaultWindow=null;}ShowPointer();s.Art.Dispose();s.Dispose();base.OnFormClosed(e);
+   exiting=true;clock.Stop();clock.Dispose();if(passiveClose!=null)passiveClose.Dispose();StopAchievementWorker();if(vaultWindow!=null){vaultWindow.Dispose();vaultWindow=null;}if(vaultTask!=null){vaultTask.Dispose();vaultTask=null;}ShowPointer();s.Art.Dispose();s.Dispose();base.OnFormClosed(e);
   }
  }
 }
