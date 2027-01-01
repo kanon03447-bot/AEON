@@ -215,7 +215,7 @@ namespace Aeon {
       for(int tab=0;tab<3;tab++){
        screen.Tab=tab;screen.SnapSelection(0,500);screen.Draw(g,960,540);
        Check(screen.HitAt(new Point(480,106))=="card0"&&screen.HitAt(new Point(545,106))=="card1"&&screen.HitAt(new Point(415,106))=="card45","rail selection all tabs");
-       Check(screen.HitAt(new Point(110,416))==""&&screen.HitAt(new Point(80,511))==""&&screen.HitAt(new Point(150,24))=="tab0","no lower controls, top navigation retained");
+       Check(screen.HitAt(new Point(110,416))==""&&screen.HitAt(new Point(80,511))==""&&screen.HitAt(new Point(423,24))=="tab0","no lower controls, top navigation retained");
       }
       screen.Tab=1;screen.Draw(g,960,540);g.Flush();
       var bright=b.GetPixel(480,106);
@@ -240,6 +240,10 @@ namespace Aeon {
       Check(screen.Choice==0&&screen.Choices()[1]=="Forçar encerramento"&&screen.HitAt(new Point(580,330))=="choice1","second confirmation never defaults to force");
       screen.Panel="";screen.Selected.Metadata=catalog.Games[0];screen.Draw(g,960,540);
       Check(screen.HitAt(new Point(90,500))=="details","small metadata card is actionable");
+      screen.Panel="vault";screen.Vault=new VaultPanelReply{GameId=screen.Selected.G.Id,Active="active",Profiles=new List<VaultPanelProfile>{new VaultPanelProfile{Id="active",Name="Principal",Count=1,Versions=new List<VaultPanelVersion>{new VaultPanelVersion{Id="v1",Utc=DateTime.UtcNow.ToString("o"),Reason="Backup",Bytes=1024}}}}};
+      screen.Draw(g,960,540);Check(screen.HitAt(new Point(80,155))=="vaultprofile0"&&screen.HitAt(new Point(350,155))=="vaultversion0","native save panel profile and version hit targets");
+      screen.VaultConfirm="Restaurar versão?";screen.VaultConfirmYes=false;screen.Draw(g,960,540);Check(screen.HitAt(new Point(385,315))=="vaultcancel"&&screen.HitAt(new Point(80,155))=="","save confirmation defaults to cancel and prevents underlying clicks");
+      screen.VaultConfirm=null;screen.Vault=null;screen.Panel="";text.Add("PASS: embedded Vault layout, profile/history click targets and modal confirmation");
       string account="76561198000000000";
       var pack=new AchievementPack{GameId=screen.Selected.G.Id,Account=account,DefinitionsKnown=true,ProgressUtc=DateTime.UtcNow.ToString("o")};
       for(int i=0;i<50;i++)pack.Items.Add(new AchievementEntry{Id="a"+i,Name="Conquista "+i,Description="Descrição da conquista "+i,Hidden=i%10==0,State=i<10?1:i<40?0:-1,UnlockTime=i<10?1700000000+i:0,Percent=100-i});
