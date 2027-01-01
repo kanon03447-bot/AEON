@@ -48,6 +48,15 @@ namespace Aeon {
     var before=e.Load(game);e.Auto(game,false);File.WriteAllText(a,"manual-only");e.Backup(game,true);
     Check(e.Active(e.Load(game)).Versions.Count==e.Active(before).Versions.Count,"auto disabled");
     log.Add("PASS: per-game automatic switch, no registry writes, no cloud metadata writes");
+    var req=new VaultRequest{Mode="panel",Action="list",Games=new List<VaultGame>{game}};
+    var panel=Program.PanelCommand(e,req);Check(panel.GameId==game.Id&&panel.Active==imp.Id&&!panel.Auto&&panel.Profiles.Count==4,"panel read state");
+    req.Action="create";panel=Program.PanelCommand(e,req);var created=panel.Profiles.Single(p=>p.Name=="Perfil 2");Check(created.Count==1&&panel.Active==imp.Id,"panel copy without activation");
+    req.Action="activate";req.Profile=created.Id;panel=Program.PanelCommand(e,req);Check(panel.Active==created.Id,"panel activation");
+    req.Action="restore";req.Profile=principal;req.Version=first;panel=Program.PanelCommand(e,req);Check(panel.Active==principal&&File.ReadAllText(a)=="A","panel restore");
+    req.Action="toggle";Check(Program.PanelCommand(e,req).Auto,"panel toggle");
+    req.Action="restore";req.Version="../outside";Check(!VaultWire.PanelValid(req),"reject invalid version token");
+    req.Action="unexpected";Check(!VaultWire.PanelValid(req),"reject unknown operation");
+    log.Add("PASS: Launcher save panel protocol, profile copy, activation, restoration and auto backup toggle");
    }catch(Exception ex){log.Add("FAIL: "+ex);exit=1;}
    finally{try{Directory.Delete(dir,true);}catch{}}
    try{File.WriteAllLines(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"vault-test.txt"),log,Encoding.UTF8);}catch{return 2;}return exit;
