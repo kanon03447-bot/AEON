@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 [assembly:AssemblyProduct("AEON Hub")]
-[assembly:AssemblyVersion("0.2.1.0")]
+[assembly:AssemblyVersion("0.2.2.0")]
 
 namespace AeonHub {
  static class Program {
@@ -16,7 +16,9 @@ namespace AeonHub {
    if(args.Length==1&&args[0]=="--self-test")return Tests.Run();
    if(args.Length==2&&args[0]=="--verify-release")return Tests.Release(args[1]);
    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-   using(var w=new HubForm())Application.Run(w);return 0;
+   bool finish=args.Length==2&&args[0]=="--complete-update";
+   if(finish){int pid;if(!Int32.TryParse(args[1],out pid))return 1;try{using(var old=Process.GetProcessById(pid)){if(old.ProcessName=="AEONHub"&&!old.WaitForExit(20000))return 1;}}catch(ArgumentException){}}
+   using(var w=new HubForm(finish))Application.Run(w);return 0;
   }
  }
  sealed class HubForm:Form {
@@ -27,7 +29,7 @@ namespace AeonHub {
   readonly Color bg=Color.FromArgb(14,20,28),panel=Color.FromArgb(28,40,51),ink=Color.FromArgb(234,241,244),mint=Color.FromArgb(146,232,208),dim=Color.FromArgb(155,173,185);
   readonly Dictionary<string,string> descriptions=new Dictionary<string,string>{{"Tracker","Detecção e orquestração"},{"Audio","Automação do Opera GX"},{"Launcher","Interface de jogos"},{"Library","Catálogo e conquistas"},{"Vault","Saves e perfis"},{"Hub","Gerenciamento de módulos"}};
   Catalog catalog;bool busy,rendering;string stagedHub,stagedVersion;readonly Dictionary<string,string> failures=new Dictionary<string,string>();
-  public HubForm(){
+  public HubForm(bool finish=false){
    Text="AEON Hub "+Core.Version;ClientSize=new Size(930,560);MinimumSize=new Size(870,530);BackColor=bg;ForeColor=ink;Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.CenterScreen;
    var title=new Label{Text="AEON  /  Hub",Font=new Font("Segoe UI Semibold",26),ForeColor=mint,AutoSize=true,Location=new Point(28,18)};Controls.Add(title);
    var sub=new Label{Text="Instalação e atualização de módulos",ForeColor=dim,AutoSize=true,Location=new Point(32,77)};Controls.Add(sub);
@@ -43,7 +45,7 @@ namespace AeonHub {
    open.Click+=(s,e)=>OpenSelected();
    startup.CheckedChanged+=(s,e)=>{if(!rendering)try{Core.SetStartup(startup.Checked);}catch(Exception ex){SetStatus(ex.Message,true);Render();}};
    FormClosing+=(s,e)=>{if(busy){e.Cancel=true;SetStatus("Aguarde a operação terminar.",false);}};
-   catalog=Core.Cached();Render();Shown+=(s,e)=>RefreshCatalog();
+   catalog=Core.Cached();Render();Shown+=(s,e)=>{if(finish&&Remote("Hub")!=null&&Remote("Hub").Version==Core.Version)InstallLocal();else RefreshCatalog();};
   }
   void Add(Button b,string t,int x,int y,int w,bool accent){b.Text=t;b.SetBounds(x,y,w,40);b.Anchor=AnchorStyles.Left|AnchorStyles.Bottom;b.FlatStyle=FlatStyle.Flat;b.FlatAppearance.BorderSize=0;b.BackColor=accent?mint:panel;b.ForeColor=accent?bg:ink;Controls.Add(b);}
   string Selected(){return list.SelectedItems.Count==1?(string)list.SelectedItems[0].Tag:null;}
@@ -55,8 +57,8 @@ namespace AeonHub {
   void Buttons(){
    string id=Selected();var m=id==null?null:Core.Installed(id);var remote=id==null?null:Remote(id);
    list.Enabled=!busy;
-   install.Text=id=="Hub"?"Baixar / abrir pasta":"Instalar / atualizar";
-   refresh.Enabled=!busy;all.Enabled=!busy&&catalog!=null;verify.Enabled=!busy&&m!=null;install.Enabled=!busy&&remote!=null&&(m==null||new Version(m.Version)<=new Version(remote.Version));open.Enabled=!busy&&m!=null&&id!="Hub";remove.Enabled=!busy&&m!=null&&new[]{"Launcher","Library","Vault"}.Contains(id);startup.Enabled=!busy&&Core.Installed("Tracker")!=null;
+   install.Text=id=="Hub"?(remote!=null&&remote.Version==Core.Version&&!Core.Same(Path.GetDirectoryName(Application.ExecutablePath),Core.Folder("Hub"))?"Instalar este Hub":"Atualizar Hub"):"Instalar / atualizar";
+   refresh.Enabled=!busy;all.Enabled=!busy&&catalog!=null;verify.Enabled=!busy&&m!=null;install.Enabled=!busy&&remote!=null&&(m==null||new Version(m.Version)<=new Version(remote.Version));open.Enabled=!busy&&m!=null&&id!="Hub";if(id=="Hub"&&m!=null&&remote!=null&&m.Version==remote.Version&&Core.Same(Path.GetDirectoryName(Application.ExecutablePath),Core.Folder("Hub")))install.Enabled=false;remove.Enabled=!busy&&m!=null&&new[]{"Launcher","Library","Vault"}.Contains(id);startup.Enabled=!busy&&Core.Installed("Tracker")!=null;
    local.Enabled=!busy&&Remote("Hub")!=null&&Remote("Hub").Version==Core.Version&&!Core.Same(Path.GetDirectoryName(Application.ExecutablePath),Core.Folder("Hub"));
   }
   void Render(){
@@ -73,18 +75,33 @@ namespace AeonHub {
    if(list.SelectedItems.Count==0&&list.Items.Count>0)list.Items[0].Selected=true;
    list.EndUpdate();rendering=true;startup.Checked=Core.Startup();rendering=false;Buttons();
   }
-  void Run(Func<string> job,bool report=false){
+  void Run(Func<string> job,bool report=false,Action after=null){
    if(busy)return;busy=true;Buttons();SetStatus("Trabalhando…",false);
    Task.Factory.StartNew(job).ContinueWith(t=>{
     if(IsDisposed)return;
-    try{BeginInvoke((Action)(()=>{busy=false;if(t.IsFaulted){Render();ShowResult(t.Exception.GetBaseException().Message,true);}else{Render();if(report)ShowResult(t.Result,failures.Count>0);else SetStatus(t.Result,false);}}));}catch{}
+    try{BeginInvoke((Action)(()=>{busy=false;if(t.IsFaulted){Render();ShowResult(t.Exception.GetBaseException().Message,true);}else{Render();if(report)ShowResult(t.Result,failures.Count>0);else SetStatus(t.Result,false);if(after!=null)after();}}));}catch{}
    });
   }
   void RefreshCatalog(){Run(()=>{catalog=Core.Refresh();return "Catálogo verificado e atualizado.";});}
   string StageHub(Catalog c,Package m){
    if(!HubReady(m)){string work=Core.Work();stagedHub=Core.Prepare(c,m,work);stagedVersion=m.Version;}
-   Process.Start(new ProcessStartInfo{FileName=stagedHub,UseShellExecute=true});
-   return "Hub "+m.Version+" baixado. Feche este Hub, abra AEONHub.exe na pasta e clique em Instalar este Hub.";
+   return "Hub "+m.Version+" baixado e verificado. A instalação será concluída na nova versão.";
+  }
+  void OpenStagedHub(){
+   var m=Remote("Hub");if(!HubReady(m))return;
+   if(!Confirm("Abrir o novo Hub verificado e fechar o painel atual para concluir a instalação? Mantenha o Defender ativo."))return;
+   try{
+    foreach(var f in m.Files)Core.Check(Path.Combine(stagedHub,f.Path.Replace('/',Path.DirectorySeparatorChar)),f);
+    Process.Start(new ProcessStartInfo(Path.Combine(stagedHub,"AEONHub.exe"),"--complete-update "+Process.GetCurrentProcess().Id){WorkingDirectory=stagedHub,UseShellExecute=true});
+    Close();
+   }catch(Exception e){ShowResult(e.Message,true);}
+  }
+  string WithMaintenance(Func<string> action){
+   var session=new Core.Maintenance();string result=null;Exception failure=null;
+   try{session.CloseModules();result=action();}catch(Exception e){failure=e;}finally{session.Dispose();}
+   string warnings=session.Warnings.Count==0?"":"\r\n"+String.Join("\r\n",session.Warnings);
+   if(failure!=null)throw new IOException(failure.Message+warnings,failure);
+   return result+warnings;
   }
   string InstallWithReport(Catalog c,Package m){
    try{string result=InstallOne(c,m);failures.Remove(m.Id);return result;}
@@ -93,12 +110,13 @@ namespace AeonHub {
   void InstallSelected(){
    var id=Selected();var m=Remote(id);if(m==null)return;
    if(id=="Hub"){
-    if(!Confirm("Baixar (ou abrir a pasta) do Hub "+m.Version+"? Feche esta janela antes de abrir a nova versão e confirme a instalação nela."))return;
-    var hc=catalog;Run(()=>StageHub(hc,m),true);return;
+    if(m.Version==Core.Version&&!Core.Same(Path.GetDirectoryName(Application.ExecutablePath),Core.Folder("Hub"))){InstallLocal();return;}
+    if(!Confirm("Atualizar Hub para "+m.Version+"? A nova versão será verificada antes da instalação."))return;
+    var hc=catalog;Run(()=>StageHub(hc,m),true,OpenStagedHub);return;
    }
    if(id!="Tracker"&&Core.Installed("Tracker")==null){SetStatus("Instale o Tracker primeiro.",true);return;}
-   if(!Confirm("Instalar "+id+" "+m.Version+"? Feche os jogos, Tracker e o módulo. Os arquivos serão verificados; nenhum instalador baixado será executado."))return;
-   var c=catalog;Run(()=>InstallWithReport(c,m),true);
+   if(!Confirm("Instalar "+id+" "+m.Version+"? Salve e feche os jogos. Os módulos AEON serão encerrados normalmente e reabertos ao terminar."))return;
+   var c=catalog;Run(()=>{try{if(id=="Audio"&&Core.AudioBrowserOpen())throw new IOException("Feche o Opera GX para atualizar a extensão Audio.");return WithMaintenance(()=>InstallWithReport(c,m));}catch(Exception e){failures[id]=e.Message;throw;}},true);
   }
   string InstallOne(Catalog c,Package m){
    Core.EnsureIdle(m.Id);string work=Core.Work();string stage=Core.Prepare(c,m,work);
@@ -108,16 +126,16 @@ namespace AeonHub {
    if(catalog==null)return;var c=catalog;
    var pending=Core.Ids.Select(id=>Remote(id)).Where(m=>Core.NeedsUpdate(m,Core.Installed(m.Id),Core.Version)).ToList();
    if(pending.Count==0){SetStatus("Todos os módulos instalados estão atualizados. Para instalar o Hub portátil, use Instalar este Hub.",false);return;}
-   if(!Confirm("Atualizar "+String.Join(", ",pending.Select(m=>m.Id))+"? Feche os jogos, Tracker, módulos e Opera (para Audio). O Hub será baixado separadamente."))return;
+   if(!Confirm("Atualizar "+String.Join(", ",pending.Select(m=>m.Id))+"? Feche os jogos. Os módulos AEON serão encerrados e reabertos normalmente. Feche o Opera se precisar atualizar Audio."))return;
    Run(()=>{
     var results=new List<string>();bool failed=false;
-    foreach(var m in pending){
-     try{results.Add(m.Id=="Hub"?StageHub(c,m):InstallWithReport(c,m));failures.Remove(m.Id);}
-     catch(Exception e){failed=true;failures[m.Id]=m.Id+": "+e.Message;results.Add(failures[m.Id]);}
-    }
+    var modules=pending.Where(m=>m.Id!="Hub").ToList();
+    if(modules.Any(m=>m.Id=="Audio")&&Core.AudioBrowserOpen()){failures["Audio"]="Audio: feche o Opera GX para atualizar a extensão.";results.Add(failures["Audio"]);modules.RemoveAll(m=>m.Id=="Audio");failed=true;}
+    if(modules.Count>0){try{results.Add(WithMaintenance(()=>{var items=new List<string>();foreach(var m in modules){try{items.Add(InstallWithReport(c,m));}catch(Exception e){failed=true;items.Add(e.Message);}}return String.Join("\r\n\r\n",items);}));}catch(Exception e){failed=true;foreach(var m in modules)if(Core.NeedsUpdate(m,Core.Installed(m.Id),Core.Version))failures[m.Id]=e.Message;results.Add(e.Message);}}
+    var hub=pending.FirstOrDefault(m=>m.Id=="Hub");if(hub!=null){try{results.Add(StageHub(c,hub));failures.Remove("Hub");}catch(Exception e){failed=true;failures["Hub"]=e.Message;results.Add(e.Message);}}
     string summary=String.Join("\r\n\r\n",results);
-    return summary+(failed?"\r\n\r\nCorrija os bloqueios e tente novamente.":"\r\n\r\nReabra o Tracker quando terminar.");
-   },true);
+    return summary+(failed?"\r\n\r\nCorrija os bloqueios e tente novamente.":"\r\n\r\nOs módulos ativos foram reabertos quando necessário.");
+   },true,()=>{if(pending.Any(m=>m.Id=="Hub")&&!failures.ContainsKey("Hub"))OpenStagedHub();});
   }
   void InstallLocal(){
    var m=Remote("Hub");if(m==null||m.Version!=Core.Version)return;
@@ -136,7 +154,7 @@ namespace AeonHub {
      lt.InvokeMember("Save",BindingFlags.InvokeMethod,null,link,null);
     }catch{return "Hub instalado. Abra "+target+" (atalho indisponível).";}
     return "Hub "+m.Version+" instalado e verificado no Menu Iniciar."+(remains.Count==0?" Versão anterior removida.":" Arquivos antigos preservados: "+String.Join("; ",remains));
-   },true);
+   },true,()=>{try{string target=Path.Combine(Core.Folder("Hub"),"AEONHub.exe");Core.Verified("Hub");Process.Start(new ProcessStartInfo(target){WorkingDirectory=Core.Folder("Hub"),UseShellExecute=true});Close();}catch(Exception ex){ShowResult(ex.Message,true);}});
   }
   void OpenSelected(){
    string id=Selected();if(id==null)return;
