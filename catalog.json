@@ -528,7 +528,7 @@
     },
     {
       "Id": "Hub",
-      "Version": "0.2.0",
+      "Version": "0.2.1",
       "Files": [
         {
           "Path": "Compilar.cmd",
@@ -537,28 +537,28 @@
         },
         {
           "Path": "LEIA-ME.md",
-          "Sha256": "AE4336525A8743AA3F428C511058DCF82904EE8B3DF58138B1C2248CD742389B",
-          "Bytes": 1605
+          "Sha256": "516E3171CD055085D1E54B225F2E6DDF59DF95AD8C1BCC8FA054EF6A92BBE6EB",
+          "Bytes": 1907
         },
         {
           "Path": "Version.txt",
-          "Sha256": "1F930DD1F133C1F97A94FE3ACB8DB34372CF4C01FFDB2B3FF4CA72F9494121E9",
+          "Sha256": "71015C979CCB0FC8A0BE7CA0AE83046AB045CDC2C8FAA09FB2F0F7E440F9B4A6",
           "Bytes": 6
         },
         {
           "Path": "src/App.cs",
-          "Sha256": "332407F8464B14922970310E374ABE962B0D6834230DCC6198966B56C3ACA2FB",
-          "Bytes": 10604
+          "Sha256": "308A7820825CECB76F228B831E32945813D272B283A6B46CF5CB4EB420300DC9",
+          "Bytes": 12727
         },
         {
           "Path": "src/Core.cs",
-          "Sha256": "66F8995449156A1564B7EEFCD2BCD373224A0AFE79B4B0B5CC9408D55F77BC27",
-          "Bytes": 17257
+          "Sha256": "5EE00B94F4A96C905B5EA637E58DA2D538E40A45EA7D7F9D3B7FCE6FD38FE2DA",
+          "Bytes": 20108
         },
         {
           "Path": "src/Tests.cs",
-          "Sha256": "EC161F00321E4F0E0F13FB43443AE8D960874F0B365D39A5275E331B171346D3",
-          "Bytes": 4110
+          "Sha256": "8E44D511149D3FB951575D8041720B6B6EB3DB1031307D21C91B2181F195D37B",
+          "Bytes": 5855
         }
       ]
     }

@@ -20,7 +20,7 @@ namespace AeonHub {
  public sealed class Catalog { public int Schema; public string Tag; public List<Package> Modules; }
  public sealed class Marker { public string Product,Version; public int LauncherProtocol,LibraryProtocol,VaultProtocol; public List<Record> Files; }
  public static class Core {
-  public const string Version="0.2.0", Repo="https://github.com/kanon03447-bot/AEON";
+  public const string Version="0.2.1", Repo="https://github.com/kanon03447-bot/AEON";
   public static readonly string[] Ids={"Tracker","Audio","Launcher","Library","Vault","Hub"};
   public static readonly Dictionary<string,string[]> Runtime=new Dictionary<string,string[]>{
    {"Tracker",new[]{"AEONTracker.exe","AEONMonitor.exe","assets/tracker.ico","assets/monitor.ico","Version.txt","LEIA-ME.md"}},
@@ -99,9 +99,15 @@ namespace AeonHub {
    try{Download(Repo+"/releases/latest/download/aeon-runtime.json",tmp,2*1024*1024);var c=Read<Catalog>(tmp);Validate(c);Atomic(Path.Combine(Data,"runtime-catalog.json"),Json(c));return c;}finally{if(File.Exists(tmp))File.Delete(tmp);}
   }
   public static Catalog Cached(){try{var c=Read<Catalog>(Path.Combine(Data,"runtime-catalog.json"));Validate(c);return c;}catch{return null;}}
+  public static bool NeedsUpdate(Package m,Marker installed,string runningHubVersion){
+   if(m==null)return false;
+   string version=installed==null?(m.Id=="Hub"?runningHubVersion:null):installed.Version;
+   return version!=null&&new System.Version(version)<new System.Version(m.Version);
+  }
   public static string Folder(string id){if(!Ids.Contains(id))throw new IOException("Modulo invalido.");return Path.Combine(Programs,id);}
-  public static Marker Installed(string id){
-   try{string dir=Folder(id);Plain(dir);
+  public static Marker Installed(string id){return InstalledAt(id,Folder(id));}
+  internal static Marker InstalledAt(string id,string dir){
+   try{Plain(dir);
     string marker=Path.Combine(dir,"aeon-install.json");
     if(File.Exists(marker)){var m=Read<Marker>(marker);System.Version v;if(m.Product=="AEON."+id&&System.Version.TryParse(m.Version,out v))return m;return null;}
     if(id=="Audio"){
@@ -166,23 +172,50 @@ namespace AeonHub {
    try{Directory.Move(stage,target);}catch{if(retired!=null&&!Directory.Exists(target))Directory.Move(retired,target);throw;}
    return retired;
   }
-  static void Cleanup(string dir,Marker old){
+  internal static bool Cleanup(string dir,Marker old,Package replacement){
    // Never delete unknown/modified files; leave the retired directory if necessary.
-   if(dir==null||old==null||old.Files==null)return;
+   if(dir==null||!Directory.Exists(dir))return true;
+   if(old==null)return false;
    try{
-    foreach(var f in old.Files){
+    Plain(dir);
+    var records=old.Files??new List<Record>();
+    foreach(var f in records){
      string rel=f.Path.Replace('\\','/');if(!ValidRel(rel)||!HashText(f.Sha256))continue;
      string p=Path.Combine(dir,rel.Replace('/',Path.DirectorySeparatorChar));Plain(p);
      if(File.Exists(p)&&Same(Sha(p),f.Sha256))File.Delete(p);
     }
-    foreach(var name in new[]{"aeon-install.json","aeon-audio-install.txt","aeon-module.json"}){string p=Path.Combine(dir,name);Plain(p);if(File.Exists(p))File.Delete(p);}
-    // Walk only plain children; delete empty directories.
+    // Legacy Audio has no file inventory. Remove only its recognized executable and byte-identical known package files.
+    if(old.Product=="AEON.Audio"&&old.Files==null){
+     string exe=Path.Combine(dir,"AEONAudio.exe"),legacy=Path.Combine(dir,"aeon-audio-install.txt");Plain(exe);Plain(legacy);
+     if(File.Exists(exe)&&File.Exists(legacy)&&File.ReadAllText(legacy).Trim()=="AEON Audio "+old.Version&&FileVersionInfo.GetVersionInfo(exe).ProductName=="AEON Audio")File.Delete(exe);
+     if(replacement!=null)foreach(var f in replacement.Files){string p=Path.Combine(dir,f.Path.Replace('/',Path.DirectorySeparatorChar));Plain(p);if(File.Exists(p)&&Same(Sha(p),f.Sha256))File.Delete(p);}
+    }
+    // Keep the inventory when unrecognized files remain, so later cleanup is still possible.
     TrimEmpty(dir);
+    if(!Directory.Exists(dir))return true;
+    var known=new HashSet<string>(StringComparer.OrdinalIgnoreCase){"aeon-install.json","aeon-audio-install.txt","aeon-module.json"};
+    if(Directory.GetFileSystemEntries(dir).All(p=>File.Exists(p)&&known.Contains(Path.GetFileName(p)))){
+     foreach(var name in known){string p=Path.Combine(dir,name);Plain(p);if(File.Exists(p))File.Delete(p);}
+     TrimEmpty(dir);
+    }
    }catch{}
+   return !Directory.Exists(dir);
+  }
+  static List<string> CleanupRetired(string id,Package replacement,string justRetired,Marker old){
+   var remains=new List<string>();
+   if(justRetired!=null&&!Cleanup(justRetired,old,replacement))remains.Add(justRetired);
+   if(!Directory.Exists(Programs))return remains;
+   string[] dirs;try{dirs=Directory.GetDirectories(Programs,id+"-retired-*");}catch{return remains;}
+   foreach(var dir in dirs){
+    if(Same(dir,justRetired)||!System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(dir),"^"+id+"-retired-[0-9a-f]{32}$"))continue;
+    var marker=InstalledAt(id,dir);
+    if(!Cleanup(dir,marker,replacement))remains.Add(dir);
+   }
+   return remains;
   }
   static void TrimEmpty(string dir){Plain(dir);foreach(var child in Directory.GetDirectories(dir)){try{TrimEmpty(child);}catch{}}if(!Directory.EnumerateFileSystemEntries(dir).Any())Directory.Delete(dir);}
   static string Sid(){return WindowsIdentity.GetCurrent().User.Value;}
-  public static void Install(Package m,string stage){
+  public static List<string> Install(Package m,string stage){
    string target=Folder(m.Id);Plain(target);
    using(var guard=new Mutex(false,"Local\\AEON"+m.Id+"Installer_"+Sid())){
     bool held=false;try{try{held=guard.WaitOne(0);}catch(AbandonedMutexException){held=true;}if(!held)throw new IOException("Outro instalador esta em andamento.");
@@ -190,8 +223,16 @@ namespace AeonHub {
      foreach(var f in m.Files)Check(Path.Combine(stage,f.Path.Replace('/',Path.DirectorySeparatorChar)),f);
      if(Directory.GetFiles(stage,"*",SearchOption.AllDirectories).Length!=m.Files.Count)throw new IOException("Arquivos extras no pacote.");
      AudioMarker(stage,m);Atomic(Path.Combine(stage,"aeon-install.json"),Json(NewMarker(m)));
-     string retired=Swap(target,stage,old);Cleanup(retired,old);
+     string retired=Swap(target,stage,old);
+     try{
+      var installed=Installed(m.Id);if(installed==null||installed.Version!=m.Version)throw new IOException("A versao instalada nao foi confirmada.");
+      Verified(m.Id);
+     }catch{
+      Directory.Move(target,stage);if(retired!=null)Directory.Move(retired,target);throw;
+     }
+     var remains=CleanupRetired(m.Id,m,retired,old);
      if(m.Id=="Audio")try{using(var ev=EventWaitHandle.OpenExisting("Local\\AEONModulesChanged_"+Sid()))ev.Set();}catch{}
+     return remains;
     }finally{if(held)guard.ReleaseMutex();}
    }
   }
@@ -200,12 +241,19 @@ namespace AeonHub {
    using(var guard=new Mutex(false,"Local\\AEON"+id+"Installer_"+Sid())){
     bool held=false;try{try{held=guard.WaitOne(0);}catch(AbandonedMutexException){held=true;}if(!held)throw new IOException("Instalador ativo.");
      EnsureIdle(id);var old=Installed(id);if(old==null)throw new IOException("Instalacao nao reconhecida.");Verified(id);
-     string target=Folder(id),retired=target+"-retired-"+Guid.NewGuid().ToString("N");Directory.Move(target,retired);Cleanup(retired,old);
+     string target=Folder(id),retired=target+"-retired-"+Guid.NewGuid().ToString("N");Directory.Move(target,retired);Cleanup(retired,old,null);
     }finally{if(held)guard.ReleaseMutex();}
    }
   }
   public static bool Startup(){try{using(var k=Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))return k!=null&&k.GetValue("AEONTracker")!=null;}catch{return false;}}
   public static void SetStartup(bool yes){using(var k=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")){if(yes){if(Installed("Tracker")==null)throw new IOException("Tracker nao instalado.");k.SetValue("AEONTracker","\""+Path.Combine(Folder("Tracker"),"AEONTracker.exe")+"\" --quiet");}else k.DeleteValue("AEONTracker",false);}}
+  public static void FinishWork(string work,Package m){
+   try{
+    Plain(work);string zip=Path.Combine(work,m.PackageName);
+    Check(zip,new Record{Path=m.PackageName,Bytes=m.PackageBytes,Sha256=m.PackageSha256});File.Delete(zip);
+    if(!Directory.EnumerateFileSystemEntries(work).Any())Directory.Delete(work);
+   }catch{}
+  }
   public static string Work(){Plain(Data);Directory.CreateDirectory(Data);string p=Path.Combine(Data,"job-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(p);return p;}
  }
 }
