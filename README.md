@@ -12,7 +12,7 @@ Ferramentas independentes para jogos no Windows x64.
 | Hub | Instalação e atualização dos módulos |
 
 ## Instalar
-Baixe **AEON-Hub-v0.2.0.zip** nos [Releases](https://github.com/kanon03447-bot/AEON/releases). Extraia e abra `AEONHub.exe`, sem desativar a proteção do Windows. Use "Instalar este Hub" para substituir uma instalação anterior e adicionar ao Menu Iniciar. O catálogo da release é verificado antes de instalar.
+Baixe **AEON-Hub-v0.2.1.zip** nos [Releases](https://github.com/kanon03447-bot/AEON/releases). Extraia e abra `AEONHub.exe`, sem desativar a proteção do Windows. Use "Instalar este Hub" para substituir uma instalação anterior e adicionar ao Menu Iniciar. O catálogo da release é verificado antes de instalar.
 Não execute o pacote antigo do Hub 0.1.2 bloqueado pelo Defender. Consulte [SECURITY.md](SECURITY.md) para o resultado da auditoria e limitações.
 Os módulos são independentes e mantêm dados no diretório `%LOCALAPPDATA%\AEON`. Feche jogos e Tracker antes de instalar/atualizar; depois reabra o Tracker. A Steam Cloud não é alterada pelo Vault. Overlay não é distribuído.
 
