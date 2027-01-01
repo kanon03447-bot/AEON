@@ -1,7 +1,7 @@
 name: AEON release
 on:
   push:
-    branches: [main, security-validation, fix/hub-update-state]
+    branches: [main, security-validation, fix/hub-update-state, fix/hub-cooperative-update]
     paths:
       - 'AEON-*/**'
       - 'catalog.json'
