@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 [assembly:AssemblyProduct("AEON Vault")]
-[assembly:AssemblyVersion("0.1.0.0")]
+[assembly:AssemblyVersion("0.1.1.0")]
 namespace Aeon {
  public static class VaultCatalog {
   sealed class GameRow{public string Id,Name,Exe,Root,Source;}
@@ -58,6 +58,37 @@ namespace Aeon {
     }finally{if(held)m.ReleaseMutex();}
    }
   }
+  internal static VaultPanelReply PanelData(VaultEngine engine,VaultGame g){
+   var i=engine.Load(g);var d=engine.Discover(g,i);
+   var reply=new VaultPanelReply{GameId=g.Id,Active=i.Active,Auto=i.Auto,Status=i.Status,Paths=d.Rules.Count,Registry=d.Registry,Interrupted=engine.Interrupted(g)};
+   int remaining=1000;
+   foreach(var p in i.Profiles){
+    var row=new VaultPanelProfile{Id=p.Id,Name=p.Name,Count=p.Versions.Count};
+    foreach(var id in p.Versions.Take(Math.Min(100,remaining)))try{
+     var version=engine.Version(g,id);row.Versions.Add(new VaultPanelVersion{Id=id,Utc=version.Utc,Reason=version.Reason,Bytes=version.Bytes});remaining--;
+    }catch{}
+    reply.Profiles.Add(row);
+   }return reply;
+  }
+  internal static VaultPanelReply PanelCommand(VaultEngine engine,VaultRequest req){
+   if(!VaultWire.PanelValid(req))throw new IOException("Solicitação inválida.");
+   var g=req.Games[0];var i=engine.Load(g);if(i.Descriptor!=null)VaultCatalog.Enrich(g,new[]{i.Descriptor});
+   switch(req.Action){
+    case "backup":engine.Backup(g,false);break;
+    case "toggle":engine.Auto(g,!i.Auto);break;
+    case "create":int n=2;while(i.Profiles.Any(p=>VaultPath.Same(p.Name,"Perfil "+n)))n++;engine.CreateProfile(g,"Perfil "+n,true);break;
+    case "activate":if(i.Active!=req.Profile)engine.Switch(g,req.Profile);break;
+    case "restore":engine.Switch(g,req.Profile,req.Version);break;
+   }
+   return PanelData(engine,g);
+  }
+  static int Panel(VaultEngine engine,VaultRequest req,string token){
+   VaultPanelReply result=null;
+   try{Locked(()=>result=PanelCommand(engine,req));}
+   catch(Exception e){result=new VaultPanelReply{GameId=req.Games[0].Id,Error=e.Message};}
+   string path=VaultWire.ReplyPath(token);if(!VaultPath.Plain(path))return 1;
+   VaultWire.Atomic(path,result);return result.Error==null?0:1;
+  }
   [STAThread]static int Main(string[] args){
    if(args.Length==1&&args[0]=="--self-test")return VaultTests.Run();
    try{
@@ -67,8 +98,9 @@ namespace Aeon {
      string path=Path.Combine(VaultWire.Requests,args[0]+".json");
      if(!VaultPath.Plain(path))return 1;
      req=VaultWire.Read<VaultRequest>(path,null);File.Delete(path);
-     if(req==null||req.Protocol!=1||req.Games==null||req.Games.Count==0||req.Games.Count>128||req.Games.Any(x=>!VaultWire.Valid(x))||(req.Mode!="auto"&&req.Mode!="ui"))return 1;
+     if(req==null||req.Protocol!=1||req.Games==null||req.Games.Count==0||req.Games.Count>128||req.Games.Any(x=>!VaultWire.Valid(x))||(req.Mode!="auto"&&req.Mode!="ui"&&!VaultWire.PanelValid(req)))return 1;
     }else if(args.Length!=0)return 1;
+    if(req!=null&&req.Mode=="panel")return Panel(engine,req,args[0]);
     if(req!=null&&req.Mode=="auto"){
      try{Process.GetCurrentProcess().PriorityClass=ProcessPriorityClass.BelowNormal;}catch{}
      Thread.Sleep(2500);
