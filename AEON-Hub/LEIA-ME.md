@@ -1,6 +1,8 @@
-# AEON Hub 0.2.0
+# AEON Hub 0.2.1
 Extraia os arquivos da release em uma pasta e abra AEONHub.exe, mantendo a proteção do Windows ativa. O painel funciona de forma portátil; a opção "Instalar este Hub" verifica os arquivos do executável atual contra o catálogo e cria um atalho no Menu Iniciar. Feche o Hub antigo primeiro.
 A distribuição v0.2 usa executáveis .NET Framework 4.8 compilados e testados no Windows. Sem scripts de instalação, execução automática de código baixado, alterações no Defender ou processos do Hub residentes. O Hub consulta apenas o catálogo de releases HTTPS do repositório AEON; confere tamanho, SHA-256 e a lista esperada de arquivos, preservando a marca de origem Internet. A substituição é transacional; arquivos antigos reconhecidos são removidos, e arquivos modificados ou sem inventário são preservados no diretório retired. Dados do AEON fora de Programs não são alterados.
 Feche os jogos e encerre Tracker pela bandeja, além dos módulos que serão atualizados, antes de confirmar uma instalação. Feche o Opera GX para atualizar Audio. Depois, reabra Tracker. A inicialização com Windows é opcional. Não desative nem ignore avisos de segurança.
-O próprio Hub é atualizado separadamente: baixe o pacote, feche o painel antigo e abra o novo executável; confirme "Instalar este Hub". A remoção de Launcher, Library e Vault é suportada; Tracker e Audio ainda requerem remoção manual. Overlay não é distribuído.
+Atualizar todos inclui o Hub e apresenta o resultado individual de cada módulo, inclusive os bloqueios. O próprio Hub é instalado separadamente: baixe o pacote, feche o painel antigo e abra o novo executável; confirme "Instalar este Hub". A remoção de Launcher, Library e Vault é suportada; Tracker e Audio ainda requerem remoção manual. Overlay não é distribuído.
 A assinatura digital Authenticode ainda não está disponível; validação por hash não equivale a assinatura ou laudo antivírus.
+
+A versão 0.2.1 confirma a versão e integridade após instalação, limpa arquivos antigos reconhecidos, informa pastas retired preservadas e evita deixar downloads de atualizações concluídas.
