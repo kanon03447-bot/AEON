@@ -250,7 +250,7 @@
     },
     {
       "Id": "Launcher",
-      "Version": "0.2.11",
+      "Version": "0.2.12",
       "Files": [
         {
           "Path": "Abrir.cmd",
@@ -274,8 +274,8 @@
         },
         {
           "Path": "LEIA-ME.md",
-          "Sha256": "D7F8EC6E2628116827F250027EF8462B5F779CDE2671E45027585A3A70252063",
-          "Bytes": 15222
+          "Sha256": "6B82B8E25274F9C7B32F4DD4338CD8755FD19106EBFE0FDD508096AB409C8775",
+          "Bytes": 15619
         },
         {
           "Path": "Remover.cmd",
@@ -284,7 +284,7 @@
         },
         {
           "Path": "Version.txt",
-          "Sha256": "BBAB81DCA58F2B892DB293ACBBA7FE5731667B67876F6812E3E7B9E2253A5C51",
+          "Sha256": "B1D246BF58DFE9D621C372FBCA4FDDA71A56DDD79C641B9E3B7DDE08CA4D7512",
           "Bytes": 7
         },
         {
@@ -334,13 +334,13 @@
         },
         {
           "Path": "src/DeckTests.cs",
-          "Sha256": "DD7FE15C85CC89B172F030F0692F5C1016301D94EFFC22B1B060291F6A817BF2",
-          "Bytes": 23523
+          "Sha256": "49969AE239C4406B924F3834040FE9A0D3CE213229CC0ACA45E614E50E800D77",
+          "Bytes": 24468
         },
         {
           "Path": "src/Launcher.cs",
-          "Sha256": "54ED2BDBD73D22AD33C24F7435B2BE416D7B4D22AAB738011F4C63F45AA57B7B",
-          "Bytes": 28757
+          "Sha256": "0433F958D1669D68C2CAC64938ED0E98389656D5DC078B587B404A65AC39679F",
+          "Bytes": 34326
         },
         {
           "Path": "src/PassiveWindow.cs",
@@ -349,13 +349,13 @@
         },
         {
           "Path": "src/Screen.cs",
-          "Sha256": "EA5927286FAD0DE9F7FA05BFA96E45FC40DA9A455DA058AA38C13156CE1B5626",
-          "Bytes": 18016
+          "Sha256": "85454E3A66B6F53155E80363974751B4F58C979DE680D8C6F87755CE40BDD339",
+          "Bytes": 22909
         },
         {
           "Path": "src/VaultWire.cs",
-          "Sha256": "CF58B77D60506F751D59E3288F42E602118E9FF3C8825EA6C0B0EEFAECFD2827",
-          "Bytes": 3872
+          "Sha256": "1505BB6B457077C6F3FACC76C759F6673D59E9D0AD017E83D446B0E1199992A9",
+          "Bytes": 5288
         }
       ]
     },
@@ -442,7 +442,7 @@
     },
     {
       "Id": "Vault",
-      "Version": "0.1.0",
+      "Version": "0.1.1",
       "Files": [
         {
           "Path": "Abrir.cmd",
@@ -466,8 +466,8 @@
         },
         {
           "Path": "LEIA-ME.md",
-          "Sha256": "1E5B57D58D674F1E37271845987A7FE3075E17F6629A0ECFBE2428DEDFABD2EF",
-          "Bytes": 3208
+          "Sha256": "6E60344418CB148BEFD3A8586A941732CF4EDC156EA486226455988E767D90D1",
+          "Bytes": 3522
         },
         {
           "Path": "Remover.cmd",
@@ -476,7 +476,7 @@
         },
         {
           "Path": "Version.txt",
-          "Sha256": "E9DD8507F4BF0C6F42458E41AEA833AD0BD3F6127272335EEE9BF4D58541ED67",
+          "Sha256": "80447316529FC62014FBAA047FB67C51AC30E32830CDA370405349D8D66D196C",
           "Bytes": 6
         },
         {
@@ -496,8 +496,8 @@
         },
         {
           "Path": "src/App.cs",
-          "Sha256": "02CA53F0BFFA2CB1567641E9694224E47A661A72365D35DBF18DA65F51CC1CDF",
-          "Bytes": 18818
+          "Sha256": "E1274BDD36FC830BEA70F1CAC155B05A5E108333CCB19BFAD07291B411181B1E",
+          "Bytes": 20748
         },
         {
           "Path": "src/Discovery.cs",
@@ -516,13 +516,13 @@
         },
         {
           "Path": "src/VaultTests.cs",
-          "Sha256": "35EF95B487820D0DEC188A0DB5D9DD8A0C13636999430ED5A354ABFA0C91FBDA",
-          "Bytes": 4861
+          "Sha256": "7A7B20FB9B9FFE19849B7F4B715CFA313EAC8F82E4130DF797590A30029A211D",
+          "Bytes": 6003
         },
         {
           "Path": "src/VaultWire.cs",
-          "Sha256": "CF58B77D60506F751D59E3288F42E602118E9FF3C8825EA6C0B0EEFAECFD2827",
-          "Bytes": 3872
+          "Sha256": "1505BB6B457077C6F3FACC76C759F6673D59E9D0AD017E83D446B0E1199992A9",
+          "Bytes": 5288
         }
       ]
     },

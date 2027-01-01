@@ -13,6 +13,8 @@ namespace Aeon {
   public List<Tile> Items=new List<Tile>();
   public string Panel="",Notice="",Search="",Hover="";
   public bool VaultAvailable;
+  public VaultPanelReply Vault;public int VaultColumn,VaultProfile,VaultVersion,VaultAction;public bool VaultBusy,VaultConfirmYes;public string VaultConfirm,VaultMessage="";
+  public VaultPanelProfile VaultSelectedProfile{get{return Vault!=null&&VaultProfile>=0&&VaultProfile<Vault.Profiles.Count?Vault.Profiles[VaultProfile]:null;}}
   public int Choice,Index,Tab;
   public bool Ready,Connected,Generic,Capturing,UsePad=true;
   public long Now,MoveStart;
@@ -146,8 +148,8 @@ namespace Aeon {
    g.Restore(state);
   }
   void Header(){
-   Glyph("logo",M,28,23,Mint);Label("AEON",M+30,17,84,44,17,Ink,true);
-   float left=M+138;
+   Glyph("logo",M,28,20,Mint);Label("AEON",M+28,17,84,44,16,Ink,true);
+   float left=(Width-288)/2f;
    for(int i=0;i<Tabs.Length;i++){
     float x=left+i*96;bool on=Tab==i;
     Label(Tabs[i],x,18,96,44,14,on||Hover=="tab"+i?Ink:Alpha(205,Mute),on,1);
@@ -176,7 +178,7 @@ namespace Aeon {
    float w=slot.CardWidth,h=w*1.5f;
    float x=slot.Center-w/2,y=RailCenterY-h/2;
    var cover=Art.Cover(t);
-   if(focus)Box(x-2,y-2,w+4,h+4,8,Alpha(35,Mint),Mint,1.6f);
+   if(focus){Box(x-4,y-4,w+8,h+8,10,Alpha(20,Mint),Alpha(75,Mint),1);Box(x-2,y-2,w+4,h+4,8,Alpha(35,Mint),Mint,1.6f);}
    using(var shape=Shape(x,y,w,h,6)){
     var state=g.Save();g.SetClip(shape,CombineMode.Intersect);
     Rect(x,y,w,h,Dim);
@@ -218,6 +220,64 @@ namespace Aeon {
     choices.Add("Detalhes do jogo");choices.Add("Voltar");return choices.ToArray();
    }
    return new[]{"Voltar"};
+  }
+  static string VaultDate(string value){
+   DateTime d;return DateTime.TryParse(value,null,System.Globalization.DateTimeStyles.RoundtripKind,out d)?d.ToLocalTime().ToString("dd/MM/yyyy  HH:mm"):"Data indisponível";
+  }
+  static string VaultSize(long bytes){return bytes>=1024*1024?(bytes/1048576.0).ToString("0.0")+" MB":(bytes/1024.0).ToString("0.0")+" KB";}
+  static int VaultTop(int selected,int count,int visible){return Math.Min(Math.Max(0,count-visible),Math.Max(0,selected-visible+1));}
+  void VaultPanel(){
+   hits.Clear();Rect(0,0,Width,900,Alpha(225,Dark));
+   float x=M,w=Width-2*M;
+   Glyph("logo",x,29,20,Mint);Label("AEON  /  Saves",x+28,17,250,44,15,Mute,true);
+   Label("Voltar",Width-M-100,20,100,38,15,Ink,true,2);Hit(Width-M-100,20,100,38,"vaultback");
+   Label(Selected==null?"Perfis de save":Selected.Name,x,82,w,52,36,Ink,true);
+   if(Vault==null){
+    Label(VaultBusy?"Carregando perfis…":VaultMessage,x,155,w,80,20,Mute,false,0,true);
+    if(!VaultBusy){Box(x,252,235,48,12,Alpha(25,Ink),Alpha(80,Mute));Label("Abrir Vault avançado",x,252,235,48,16,Ink,true,1);Hit(x,252,235,48,"vaultadvanced");}
+    return;
+   }
+   var p=VaultSelectedProfile;
+   Label(Vault.Paths+" caminhos de save  ·  "+(Vault.Auto?"Backup automático ativo":"Backup automático desligado"),x,140,w,30,16,Mint);
+   float a=w*.275f,b=w*.425f,c=w-a-b-36,ry=238,rh=66,bx=x+a+18,cx=bx+b+18;
+   Label("Perfis",x,190,a,36,17,Ink,true);Label("Histórico",bx,190,b,36,17,Ink,true);Label("Gerenciar",cx,190,c,36,17,Ink,true);
+   int start=VaultTop(VaultProfile,Vault.Profiles.Count,7);
+   for(int n=start;n<Math.Min(start+7,Vault.Profiles.Count);n++){
+    var profile=Vault.Profiles[n];float yy=ry+(n-start)*rh;bool pick=n==VaultProfile,focus=pick&&VaultColumn==0;bool active=profile.Id==Vault.Active;
+    Box(x,yy,a,rh-8,10,focus?Alpha(50,Mint):pick?Alpha(24,Ink):Alpha(13,Ink),focus?Mint:Color.Transparent);
+    Label(profile.Name,x+15,yy+4,a-30,30,19,Ink,true);
+    Label((active?"Ativo  ·  ":"")+profile.Count+" versões",x+15,yy+33,a-30,20,13,active?Mint:Mute);
+    Hit(x,yy,a,rh-8,"vaultprofile"+n);
+   }
+   if(p!=null){
+    if(p.Versions.Count==0)Label("Ainda não há backups.",bx,ry,b,64,17,Mute);
+    int vs=VaultTop(VaultVersion,p.Versions.Count,7);
+    for(int n=vs;n<Math.Min(vs+7,p.Versions.Count);n++){
+     var version=p.Versions[n];float yy=ry+(n-vs)*rh;bool focus=VaultColumn==1&&VaultVersion==n;
+     Box(bx,yy,b,rh-8,10,focus?Alpha(50,Mint):Alpha(13,Ink),focus?Mint:Color.Transparent);
+     Label(VaultDate(version.Utc),bx+15,yy+3,b-105,30,17,Ink,true);
+     Label(version.Reason,bx+15,yy+31,b-105,22,13,Mute);
+     Label(VaultSize(version.Bytes),bx+b-92,yy+8,78,40,13,Mute,false,2);
+     Hit(bx,yy,b,rh-8,"vaultversion"+n);
+    }
+    if(p.Count>p.Versions.Count)Label("Histórico adicional disponível no Vault avançado.",bx,ry+7*rh,b,36,12,Mute,false,0,true);
+   }
+   string[] actions={"Backup agora","Novo perfil (cópia)",Vault.Auto?"Desligar backup automático":"Ligar backup automático","Vault avançado"};
+   for(int n=0;n<actions.Length;n++){
+    float yy=ry+n*rh;bool focus=VaultColumn==2&&VaultAction==n;
+    Box(cx,yy,c,rh-8,10,focus?Mint:Alpha(16,Ink),Color.Transparent);
+    Label(actions[n],cx+13,yy,c-26,rh-8,16,focus?Dark:Ink,true,0,true);Hit(cx,yy,c,rh-8,"vaultaction"+n);
+   }
+   if(p!=null)Label(p.Id==Vault.Active?"Perfil ativo":(UsePad?"A ativa o perfil selecionado":"Enter ativa o perfil selecionado"),x,730,a,32,13,Mute);
+   Label(VaultBusy?"Processando…":VaultMessage,x,772,w,68,16,VaultBusy?Mint:Mute,false,0,true);
+   if(VaultConfirm!=null){
+    hits.Clear();Rect(0,0,Width,900,Alpha(200,Dark));float dw=680,dx=(Width-dw)/2,dy=310;
+    Box(dx,dy,dw,270,18,C(0x101923),Alpha(90,Mute));
+    Label("Confirmar alteração",dx+32,dy+22,dw-64,45,25,Ink,true);
+    Label(VaultConfirm,dx+32,dy+80,dw-64,87,20,Mute,false,0,true);
+    Box(dx+32,dy+186,300,50,12,VaultConfirmYes?Alpha(22,Ink):Mint,Color.Transparent);Label("Cancelar",dx+32,dy+186,300,50,18,VaultConfirmYes?Ink:Dark,true,1);Hit(dx+32,dy+186,300,50,"vaultcancel");
+    Box(dx+348,dy+186,300,50,12,VaultConfirmYes?Mint:Alpha(22,Ink),Color.Transparent);Label("Confirmar",dx+348,dy+186,300,50,18,VaultConfirmYes?Dark:Ink,true,1);Hit(dx+348,dy+186,300,50,"vaultyes");
+   }
   }
   void LaunchPanel(){
    hits.Clear();
@@ -294,8 +354,10 @@ namespace Aeon {
    }
    var state=g.Save();g.TranslateTransform(offsetX,offsetY);g.ScaleTransform(uiScale,uiScale);g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
    g.SmoothingMode=SmoothingMode.AntiAlias;g.InterpolationMode=InterpolationMode.HighQualityBilinear;
-   if(Panel=="achievements"&&Ach!=null)AchievementPanel();
+   if(Panel=="vault")VaultPanel();
+   else if(Panel=="achievements"&&Ach!=null)AchievementPanel();
    else if(Panel!="confirm"){
+    using(var top=new LinearGradientBrush(new RectangleF(0,0,Width,340),Alpha(160,Dark),Alpha(0,Dark),LinearGradientMode.Vertical))g.FillRectangle(top,0,0,Width,340);
     Header();
     if(Selected!=null){Shelf();SelectedTitle();if(Panel=="")GameMetadata();}
     else{
@@ -308,7 +370,7 @@ namespace Aeon {
      }
     }
    }
-   if(Panel=="launch"&&Selected!=null)LaunchPanel();else if(Panel=="details"&&Selected!=null)DetailsPanel();else if(Panel!=""&&Panel!="achievements"&&Ready)Modal();
+   if(Panel=="launch"&&Selected!=null)LaunchPanel();else if(Panel=="details"&&Selected!=null)DetailsPanel();else if(Panel!=""&&Panel!="achievements"&&Panel!="vault"&&Ready)Modal();
    if(Notice!=""){Box(Width/2f-405,350,810,62,16,C(0x1C3040),Mint);Label(Notice,Width/2f-384,350,768,62,17,Ink,false,1,true);}
    g.Restore(state);
   }

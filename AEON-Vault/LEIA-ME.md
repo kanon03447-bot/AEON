@@ -1,4 +1,4 @@
-# AEON Vault 0.1.0 · Windows x64
+# AEON Vault 0.1.1 · Windows x64
 
 Extraia o ZIP e execute Iniciar.cmd. O instalador compila e testa antes de substituir uma versão anterior. Abra Abrir.cmd, ou no Launcher 0.2.11 selecione um jogo, pressione para baixo e escolha Perfis de save. Tracker 0.8.6 aciona os backups quando uma sessão termina, sem um processo Vault residente.
 
@@ -21,3 +21,6 @@ Base aberta Ludusavi Manifest (MIT, licença inclusa), derivada de regras para W
 ## Navegação
 
 Controle: direcional navega listas/botões, A escolhe e B volta/cancela; X backup, Y novo perfil. Teclado e mouse para nomear perfis, selecionar arquivos e pastas. Não captura entrada fora da janela aberta. Nenhum serviço residente. 
+
+## Integração Launcher 0.2.12
+Painel interno com solicitações locais limitadas por jogo e operação. Dados, backups e transações permanecem exclusivos do Vault. Steam Cloud não é alterada. Para exportar/importar, caminhos manuais, recuperação de transação e histórico completo, use Vault avançado.

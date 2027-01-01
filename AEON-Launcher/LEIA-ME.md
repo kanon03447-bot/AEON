@@ -108,3 +108,6 @@ Overlay 0.1.1 + Tracker 0.8.3 + Launcher 0.2.10 abrem os painéis de acesso ráp
 ## AEON Vault
 
 Na seleção de um jogo, abra os detalhes (seta para baixo) e escolha Perfis de save. O Vault é um processo separado e recebe o jogo selecionado. Feche o Vault para retornar ao Launcher. As operações de save não são executadas dentro do Launcher.
+
+## 0.2.12
+Perfis de save dentro do Launcher: selecione jogo, pressione para baixo e escolha Perfis de save. Navegue entre perfis, histórico e ações com esquerda/direita; A confirma a seleção, B volta. Backup, criação de cópia e troca usam o Vault 0.1.1; alterações exigem confirmação. Histórico adicional está disponível no Vault avançado. O Vault permanece módulo independente.
